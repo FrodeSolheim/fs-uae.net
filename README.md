@@ -17,10 +17,15 @@ To develop the site with automatic rebuilds:
 bundle exec jekyll serve
 ```
 
-To build a static version in `_dist`:
+To build a static version in `_site`:
 ```
 bundle exec jekyll build
 ```
+
+## Deploying
+
+The `Deploy` workflow (`.github/workflows/deploy.yml`) builds the site for every push to `main`
+and uploads it to the server with rsync. Pull requests are only built.
 
 ## Other directories
 
