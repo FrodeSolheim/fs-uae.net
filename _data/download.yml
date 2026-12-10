@@ -14,7 +14,7 @@ platforms:
     name: macOS
     url: /download/macos/
     icon: monitor
-    description: For Apple silicon and Intel Macs. You’ll pick your type of Mac on the next page — it takes ten seconds.
+    description: For Apple silicon and Intel Macs. You’ll pick your type of Mac on the next page.
     requirement: macOS 10.13 or later
     text: For Apple silicon and Intel Macs, macOS 10.13 or later.
   - key: linux
