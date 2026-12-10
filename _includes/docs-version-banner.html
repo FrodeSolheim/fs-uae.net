@@ -1,0 +1,15 @@
+{%- comment -%}
+  At the top of a page in an archived section of the docs (_data/docs.yml): which version the page
+  is about, and where the current version's documentation is. Not in the search index.
+{%- endcomment -%}
+{%- assign docs_version = site.data.docs.versions | where: "id", page.docs_version | first -%}
+{%- if docs_version.archived -%}
+{%- assign docs_current = site.data.docs.versions | where: "id", site.data.docs.current | first %}
+<div class="outdated-warning docs-archived" role="note" data-pagefind-ignore>
+  This is the documentation for {{ docs_version.name }}, an older version of FS-UAE, and is no
+  longer updated.
+  {%- if docs_current.url %} For the current version, see the
+  <a href="{{ docs_current.url }}">{{ docs_current.name }} documentation</a>.
+  {%- endif %}
+</div>
+{%- endif -%}

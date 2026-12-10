@@ -1,0 +1,54 @@
+---
+layout: docs
+title: Search the docs
+permalink: /docs/search/
+# Not indexed itself, and without the menu's search field (docs layout).
+search_page: true
+---
+
+{%- comment -%}
+  Search in the docs with Pagefind. The index (/pagefind/) is made after the build from the pages
+  with data-pagefind-body: the docs (layouts docs and option). See the README.
+{%- endcomment -%}
+
+<h1>Search the docs</h1>
+
+<link rel="stylesheet" href="/pagefind/pagefind-ui.css" />
+<script src="/pagefind/pagefind-ui.js"></script>
+
+<div id="docs-search"></div>
+
+<noscript>
+  <p>Searching needs JavaScript. The topics are also in the <a href="/docs/">documentation</a>'s menus.</p>
+</noscript>
+
+<script>
+  window.addEventListener("DOMContentLoaded", () => {
+    const search = new PagefindUI({
+      element: "#docs-search",
+      autofocus: true,
+      showImages: false,
+      showSubResults: true,
+      translations: { placeholder: "Search the docs" },
+    });
+
+    // The query from the search fields (?q=), and the query in the address as it is typed, so that
+    // going back to the page shows the same results.
+    const query = new URLSearchParams(location.search).get("q");
+    if (query) {
+      search.triggerSearch(query);
+    }
+    document.querySelector("#docs-search").addEventListener("input", (event) => {
+      if (!event.target.matches("input[type=search], input[type=text]")) {
+        return;
+      }
+      const url = new URL(location.href);
+      if (event.target.value) {
+        url.searchParams.set("q", event.target.value);
+      } else {
+        url.searchParams.delete("q");
+      }
+      history.replaceState(null, "", url);
+    });
+  });
+</script>

@@ -6,7 +6,13 @@ Later, this repository will evolve with new/improved content, and I expect the s
 
 ## Documentation
 
-The `docs` directory contains documentation for FS-UAE 3. Updates should be submitted to the fs-uae repo (fs-uae-3 branch) instead, and updates will be synced over here. Maybe later the docs will be pulled automatically from the fs-uae repo, but this is how it works for now.
+The documentation has a section per version of FS-UAE: `docs/3/` for FS-UAE 3 (`/docs/3/`), and later `docs/5/` for FS-UAE 5. `/docs/` (`docs/index.html`) lists them, from `_data/docs.yml`. See `docs/adr/0001-documentation-per-version.md`.
+
+The documentation for FS-UAE 3 comes from the `docs` directory of the [fs-uae-3](https://github.com/FrodeSolheim/fs-uae-3) repository: submit changes there, and they will be synced over here. Maybe later the docs will be pulled automatically, but this is how it works for now.
+
+## Decisions
+
+The decisions behind how the site works are recorded in `docs/adr/` (not published), one file per decision.
 
 ## Building
 
@@ -17,10 +23,12 @@ To develop the site with automatic rebuilds:
 bundle exec jekyll serve
 ```
 
-To build a static version in `_site`:
+To build a static version in `_site`, with the search index for the docs:
 ```
-bundle exec jekyll build
+make site
 ```
+
+This runs `bundle exec jekyll build`, and then [Pagefind](https://pagefind.app/) (with `npx`, so it needs Node.js), which indexes the docs pages (those with `data-pagefind-body`: the `docs` and `option` layouts) into `_site/pagefind/` for the search page, `/docs/search/`. `jekyll serve` does not make the index, so search works only in a build served from `_site`, for example with `python3 -m http.server -d _site`.
 
 ## Deploying
 

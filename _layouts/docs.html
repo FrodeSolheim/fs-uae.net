@@ -1,9 +1,20 @@
 ---
 layout: default
 ---
+{%- comment -%}
+  A page of the docs. Its links to /docs/<page> go to its own section (docs_version, from the
+  defaults in _config.yml): the pages come from the FS-UAE repositories, where they link to
+  /docs/<page>.
+{%- endcomment -%}
+{%- assign docs_content = content -%}
+{%- if page.docs_version -%}
+  {%- assign docs_prefix = 'href="/docs/' | append: page.docs_version | append: '/' -%}
+  {%- assign docs_doubled = docs_prefix | append: page.docs_version | append: '/' -%}
+  {%- assign docs_content = content | replace: 'href="/docs/', docs_prefix | replace: docs_doubled, docs_prefix -%}
+{%- endif %}
 
 <div class="docs-two-columns">
-  <div class="docs-main-column">{{ content }}</div>
+  <div class="docs-main-column"{% unless page.search_page %} data-pagefind-body data-pagefind-meta="title:{{ page.title | escape }}"{% endunless %}>{% include docs-version-banner.html %}{{ docs_content }}</div>
   <div class="docs-sidebar-column">
     {% include docs-menu.html %}
   </div>

@@ -1,0 +1,19 @@
+# The documentation: a section per version of FS-UAE, in docs/<id>/ (see docs/adr/0001). /docs/
+# lists them, in this order.
+versions:
+  - id: "3"
+    name: FS-UAE 3
+    status: Stable, recommended
+    url: /docs/3/
+    # true: every page of the section says, at the top, that it is about an older version, and
+    # points to the current version's documentation.
+    archived: false
+  - id: "5"
+    name: FS-UAE 5
+    status: Alpha
+    # None yet: the documentation for FS-UAE 5 is still to come (docs/5/).
+    url:
+    archived: false
+
+# The version that archived sections point to.
+current: "3"

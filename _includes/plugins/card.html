@@ -1,0 +1,33 @@
+{%- comment -%}
+  A plugin's card on /plugins/ (include.plugin). Its Download button goes to the file if the plugin
+  has one, or else to the downloads on the plugin's page, which has a file per platform.
+{%- endcomment -%}
+{%- assign plugin = include.plugin -%}
+{%- assign plugin_download = plugin.url | relative_url | append: "#downloads" -%}
+{%- if plugin.downloads.size == 1 -%}{%- assign plugin_download = plugin.downloads[0].url -%}{%- endif %}
+<article class="plugin-card">
+  <div class="plugin-card__top">
+    <span class="plugin-card__icon">{% include icon.html name=plugin.icon %}</span>
+    <div>
+      <h3><a href="{{ plugin.url | relative_url }}">{{ plugin.title }}</a></h3>
+      <p class="plugin-card__meta">{{ plugin.category }} · <span class="plugin-mono">{{ plugin.version }}</span></p>
+    </div>
+  </div>
+  <p class="plugin-card__summary">{{ plugin.summary }}</p>
+  <div class="plugin-pills">
+    {%- if plugin.coming_soon %}
+    <span class="plugin-pill plugin-pill--soon">Coming soon</span>
+    {%- endif %}
+    {% include plugins/compatibility-pill.html plugin=plugin %}
+    <span class="plugin-pill plugin-pill--platforms">{{ plugin.platforms | join: " · " }}</span>
+  </div>
+  <div class="plugin-card__footer">
+    {%- if plugin.downloads %}
+    <a class="plugin-button" href="{{ plugin_download }}">
+      {%- include icon.html name="download" -%}
+      Download<span class="visually-hidden"> {{ plugin.title }}</span>
+    </a>
+    {%- endif %}
+    <a class="plugin-link" href="{{ plugin.url | relative_url }}">Details<span class="visually-hidden">: {{ plugin.title }}</span></a>
+  </div>
+</article>

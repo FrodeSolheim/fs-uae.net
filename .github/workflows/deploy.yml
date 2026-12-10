@@ -1,5 +1,6 @@
-# Builds the site with Jekyll and, for pushes to main (or when run by hand on main), uploads it to
-# fs-uae.net's server, solheim.dev, with rsync. Pull requests are only built.
+# Builds the site with Jekyll, and the docs' search index with Pagefind, and, for pushes to main (or
+# when run by hand on main), uploads it to fs-uae.net's server, solheim.dev, with rsync. Pull
+# requests are only built.
 #
 # The upload logs in as the deploy user with a deploy key that can only run rsync in
 # /srv/fs-uae.net. It needs:
@@ -40,10 +41,11 @@ jobs:
           ruby-version: "3.4"
           bundler-cache: true
 
+      # Jekyll, and then Pagefind for the docs' search index (Node is on the runner).
       - name: Build
         env:
           JEKYLL_ENV: production
-        run: bundle exec jekyll build
+        run: make site
 
       - name: Upload to fs-uae.net
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'

@@ -2,25 +2,123 @@
 layout: default
 title: Privacy policy
 permalink: /privacy-policy/
+intro: "The short version: fs-uae.net doesn't track you, doesn't show ads and doesn't load anything from other companies. Here's exactly what is — and isn't — collected."
+body_class: privacy-page
+# When the policy last changed (shown at the bottom); set it when the text changes.
+updated: 2026-12-10
+history: https://github.com/FrodeSolheim/fs-uae.net/commits/main/privacy-policy.html
+glance:
+  - title: No tracking
+    text: No tracking cookies, no analytics and no ads.
+    icon: check
+    kind: good
+  - title: Nothing from third parties
+    text: Every page and file comes from fs-uae.net itself.
+    icon: shield
+    kind: good
+  - title: Short-lived server logs
+    text: IP address, page and time, kept for a limited time to keep the site running.
+    icon: clock
+    kind: info
+  - title: Never sold or shared
+    text: Only handed over if the law requires it — which has never happened.
+    icon: lock
+    kind: good
+sections:
+  - id: track
+    title: No tracking
+  - id: logs
+    title: Server logs
+  - id: enc
+    title: Encrypted connections
+  - id: share
+    title: Sharing information
+  - id: scope
+    title: What this policy covers
+  - id: contact
+    title: Questions
 ---
+{%- comment -%}
+  The privacy policy: the policy at a glance, then in full, with a list of its sections ("On this
+  page", which marks the section linked to, without a script). Styles in assets/_privacy.scss.
+{%- endcomment %}
+<div class="privacy">
+  <section aria-labelledby="privacy-glance">
+    <h2 id="privacy-glance">At a glance</h2>
+    <ul class="privacy-glance">
+      {%- for item in page.glance %}
+      <li class="privacy-glance__card privacy-glance__card--{{ item.kind }}">
+        <div class="privacy-glance__title">
+          <span class="privacy-glance__icon">{% include icon.html name=item.icon %}</span>
+          <h3>{{ item.title }}</h3>
+        </div>
+        <p>{{ item.text }}</p>
+      </li>
+      {%- endfor %}
+    </ul>
+  </section>
 
-<h1>Privacy policy</h1>
-<p>
-  We respect your privacy. Therefore, we do not use any tracking cookies and do not try to track
-  you. No content is automatically loaded from third-party servers while browsing this site, so
-  third parties will not be able to track you either. Traffic to and from this site is encrypted,
-  but your Internet service provider and the hosting provider will still be able to see that
-  encrypted traffic passes from your IP address and the website.
-</p>
-<p>
-  IP addresses are stored in server access logs for a limited amount of time, along with the URLs
-  accessed from that IP address and the date/time of access. This information is stored in order to
-  aid with investigations into performance issues and abuse, but only used if necessary. The list of
-  URLs accessed may be used to see what parts of the site are being used.
-</p>
-<p>
-  No information is handed over to third parties, but information may be given to government
-  officials if required by law or to aid in criminal investigations. This has never happened, and I
-  will update this privacy policy if this should ever occur.
-</p>
-<p>This privacy policy applies to <a href="https://fs-uae.net">fs-uae.net</a>.</p>
+  <div class="privacy-row">
+    <nav class="privacy-toc" aria-labelledby="privacy-toc-label">
+      <span id="privacy-toc-label" class="privacy-toc__label">On this page</span>
+      <ul>
+        {%- for section in page.sections %}
+        <li><a href="#{{ section.id }}">{{ section.title }}</a></li>
+        {%- endfor %}
+      </ul>
+    </nav>
+
+    <article class="privacy-policy">
+      <h2 id="track">No tracking</h2>
+      <p>
+        fs-uae.net uses no tracking cookies and makes no attempt to track visitors. There are no
+        ads, no analytics services and no social media buttons.
+      </p>
+      <p>
+        Nothing on the site is loaded automatically from other servers, so no third party can
+        follow you through fs-uae.net.
+      </p>
+
+      <h2 id="logs">Server logs</h2>
+      <p>Like most web servers, ours keeps access logs for a limited time. For each request, the log contains:</p>
+      <ul>
+        <li>your IP address,</li>
+        <li>the address (URL) of the page or file you requested,</li>
+        <li>the date and time of the request.</li>
+      </ul>
+      <p>
+        The logs are only looked at when needed — to investigate performance problems or abuse.
+        The list of requested pages may also be used to see which parts of the site people use.
+      </p>
+
+      <h2 id="enc">Encrypted connections</h2>
+      <p>
+        All traffic to fs-uae.net is encrypted. Your internet provider and our hosting provider can
+        still see that your IP address is talking to fs-uae.net, but not which pages you read.
+      </p>
+
+      <h2 id="share">Sharing information</h2>
+      <p>
+        Your information is never sold, rented or shared with anyone. The only exception is if the
+        law requires it — for example, a court order (that has never happened).
+      </p>
+
+      <h2 id="scope">What this policy covers</h2>
+      <p>
+        This policy applies to the fs-uae.net website. Links to other sites — such as the forum,
+        Discord, GitHub or PayPal — are covered by those sites' own policies.
+      </p>
+
+      <h2 id="contact">Questions</h2>
+      <p>
+        If you have questions about this policy, e-mail
+        <a class="privacy-email" href="mailto:frode@fs-uae.net">frode@fs-uae.net</a>.
+      </p>
+
+      <div class="privacy-updated">
+        <span>Last updated <time datetime="{{ page.updated | date: '%Y-%m-%d' }}">{{ page.updated | date: "%Y-%m-%d" }}</time></span>
+        <a href="{{ page.history }}">Earlier versions of this policy</a>
+      </div>
+    </article>
+  </div>
+</div>

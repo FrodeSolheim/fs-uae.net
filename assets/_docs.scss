@@ -5,6 +5,11 @@
   gap: 48px;
 }
 
+.docs-main-column code {
+  // Long file names and options would make the page wider than a phone.
+  overflow-wrap: anywhere;
+}
+
 .docs-main-column {
   flex-basis: 0;
   flex-grow: 1;
@@ -25,4 +30,49 @@
   .docs-sidebar-column {
     display: none;
   }
+}
+
+// Pagefind's search box on the search page (docs/search.html), in the site's colours.
+#docs-search {
+  --pagefind-ui-primary: #602c68;
+  --pagefind-ui-text: #262626;
+  --pagefind-ui-border: #c8c8c8;
+  --pagefind-ui-border-width: 1px;
+  --pagefind-ui-border-radius: 2px;
+  --pagefind-ui-tag: #efe3f1;
+  --pagefind-ui-font: inherit;
+  --pagefind-ui-scale: 0.9;
+  margin-bottom: 48px;
+}
+
+// The documentation's sections on /docs/ (docs/index.html).
+ul.docs-versions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin: 24px 0 48px;
+  padding: 0;
+  list-style: none;
+}
+
+ul.docs-versions li {
+  display: flex;
+  flex: 1 1 280px;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
+  padding: 20px;
+  border: 1px solid #d8d8d8;
+  border-radius: 2px;
+  background: #f8f8f8;
+}
+
+ul.docs-versions a,
+ul.docs-versions strong {
+  font-size: 20px;
+  font-weight: 700;
+}
+
+ul.docs-versions span {
+  color: #565656;
 }

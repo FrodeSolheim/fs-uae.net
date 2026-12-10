@@ -1,25 +1,36 @@
-<footer class="fs-site-footer">
-  <div class="wrapper">
-    <div class="fs-site-footer-columns">
-      <div class="fs-site-footer-column">
-        <p>
-          FS-UAE is an Amiga emulator based on the excellent emulation code from
-          <a href="http://www.winuae.net/">WinUAE</a>
-          which again builds on the work by the earlier authors of the original UAE. FS-UAE is
-          copyright © 2011-2025 <a href="mailto:frode@fs-uae.net">Frode Solheim</a> and
-          contributors. FS-UAE is licensed under the terms of
-          <a href="http://www.gnu.org/licenses/gpl-2.0.html">GPL</a> and also depends on other free
-          software libraries.
-        </p>
-
-        <p>
-          This website and its content is copyright © 2012-2025
-          <a href="mailto:frode@fs-uae.net">Frode Solheim</a> unless otherwise noted. We do not
-          have paid promotions nor adverts. All income is provided by
-          <a href="/donate">donations</a>. This website does not track you. IP addresses are
-          temporarily stored in log files. Read more in the
-          <a href="/privacy-policy">privacy policy</a>.
-        </p>
-      </div>
+{%- comment -%}
+  The footer of every page, the front page's too: the wordmark and the site's sections, and below
+  them what FS-UAE is and who made it, and the website's own terms. Styles in assets/_footer.scss.
+{%- endcomment -%}
+{%- assign footer_year = site.time | date: "%Y" %}
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <div class="site-footer__top">
+      <a class="site-footer__wordmark" href="/">FS-UAE</a>
+      <nav aria-label="Footer">
+        <ul>
+          <li><a href="/news/">News</a></li>
+          <li><a href="/download/">Download</a></li>
+          <li><a href="/plugins/">Plugins</a></li>
+          <li><a href="/docs/">Docs</a></li>
+          <li><a href="/support/">Support</a></li>
+          <li><a href="/donate/">Donate</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="site-footer__text">
+      <p>
+        FS-UAE is an Amiga emulator based on the emulation code from
+        <a href="https://www.winuae.net/">WinUAE</a>, which builds on the work of the authors of
+        the original UAE. FS-UAE is © 2011–{{ footer_year }} Frode Solheim and contributors, and
+        free software under the <a href="https://www.gnu.org/licenses/gpl-2.0.html">GPL</a>.
+      </p>
+      <p>
+        This website is © 2012–{{ footer_year }} Frode Solheim unless otherwise noted. No ads, no
+        paid promotions and no tracking: the project is funded by <a href="/donate/">donations</a>.
+        IP addresses are kept in the server's logs for a short time; see the
+        <a href="/privacy-policy/">privacy policy</a>.
+      </p>
+    </div>
   </div>
 </footer>

@@ -1,0 +1,17 @@
+{%- comment -%}
+  The Download pages' platforms (_data/download.yml), as tabs on the header's bottom edge. They are
+  links to the platforms' pages, so a nav with aria-current, not ARIA tabs (which switch panels on
+  one page).
+{%- endcomment %}
+<nav class="page-header__tabs" aria-label="Platforms">
+  <ul>
+    {%- for platform in site.data.download.platforms %}
+    <li>
+      <a href="{{ platform.url }}"{% if page.url == platform.url %} aria-current="page"{% endif %}>
+        {%- include icon.html name=platform.icon -%}
+        {{ platform.name }}
+      </a>
+    </li>
+    {%- endfor %}
+  </ul>
+</nav>

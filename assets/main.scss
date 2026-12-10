@@ -2,25 +2,34 @@
 # Only the main Sass file needs front matter (the dashes are enough)
 ---
 
+// The page under the header (minima's body background), as on the front page.
+$background-color: #ececec;
+
 @import "minima";
 @import "fs-uae";
 @import "text";
 
-@import "header";
+@import "page-header";
 @import "footer";
 @import "hero";
 @import "docs";
+@import "plugins";
+@import "support";
+@import "donate";
+@import "privacy";
 
 @import "mobile";
 
 @import "debug";
 
+// The content column, as the header's (.page-header__container) and the front page's.
 div.wrapper {
-  max-width: 1140px;
+  box-sizing: content-box;
+  max-width: 1240px;
   margin-right: auto;
   margin-left: auto;
-  padding-right: 6vw;
-  padding-left: 6vw;
+  padding-right: 24px;
+  padding-left: 24px;
 }
 
 .center {
@@ -50,6 +59,11 @@ div.wrapper {
   font-size: 26px;
   // Add some margins between news articles
   margin-top: 40px;
+}
+
+// Long paths and file names in the text would make a page wider than a phone.
+.page-content :not(pre) > code {
+  overflow-wrap: anywhere;
 }
 
 // Override pre from base theme
@@ -83,3 +97,4 @@ code {
   background-color: #eeddaa;
   padding: 24px;
 }
+@import "front";

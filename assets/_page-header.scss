@@ -1,0 +1,394 @@
+// The header of every page (_includes/page-header.html): the bar (_includes/site-bar.html), which
+// the front page's hero has too, and the inner pages' title, intro and slot below it.
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.page-header {
+  background: linear-gradient(180deg, #2a0d30 0%, #43184b 45%, #602c68 100%);
+  color: #fff;
+  font-family: Inter, system-ui, sans-serif;
+}
+
+// Pages with only the bar (docs pages, posts, the scraped pages): darker, so that the content's own
+// h1 starts on the grey page.
+.page-header--bar-only {
+  background: linear-gradient(180deg, #2a0d30 0%, #4a1c52 100%);
+}
+
+.page-header__container {
+  box-sizing: content-box;
+  max-width: 1240px;
+  margin-right: auto;
+  margin-left: auto;
+  padding-right: 24px;
+  padding-left: 24px;
+}
+
+.page-header .icon {
+  flex: none;
+  width: 20px;
+  height: 20px;
+}
+
+// The bar ------------------------------------------------------------------------------------------
+
+// The menu (36px tall, the Donate button) is centred on the logo (176px wide, 52.57px tall): this
+// padding puts its top 24px from the top, as on the front page, where the bar has no logo.
+.page-header__bar-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 28px;
+  padding-top: calc(24px - (176px * 92 / 308 - 36px) / 2);
+  padding-bottom: calc(24px - (176px * 92 / 308 - 36px) / 2);
+}
+
+// In the front page's hero: as much space above the bar as between it and the screenshot.
+.page-header__bar--home .page-header__bar-row {
+  padding-top: 24px;
+  padding-bottom: 0;
+}
+
+.page-header__bar .page-header__logo {
+  display: block;
+  margin-right: auto; // The rest to the right.
+  line-height: 0;
+}
+
+.page-header__lockup {
+  display: block;
+  width: 176px;
+  height: auto;
+}
+
+.page-header__bar .page-header__nav {
+  margin-left: auto; // Right-aligned also without the logo (the front page) and when wrapped.
+
+  // 8px between the items' boxes: 32px between their texts.
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 4px 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    margin: 0;
+  }
+
+  // Each item in a box of the Donate button's shape, seen on hover and for the current section.
+  a,
+  a:visited {
+    display: inline-flex;
+    align-items: center;
+    box-sizing: border-box;
+    height: 36px;
+    padding: 0 12px;
+    border-radius: 2px;
+    color: #fff;
+    font-size: 17px;
+    font-weight: 500;
+    line-height: 1.5;
+    text-decoration: none;
+  }
+
+  a:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: #fff;
+    text-decoration: none;
+  }
+
+  a[aria-current="page"] {
+    background: rgba(255, 255, 255, 0.18);
+  }
+
+  a:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  // After the links, which it would otherwise take its size from.
+  a.page-header__donate {
+    display: inline-flex;
+    align-items: center;
+    box-sizing: border-box;
+    height: 36px;
+    padding: 0 16px;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    border-radius: 2px;
+    font-size: 16px;
+    font-weight: 600;
+
+    &:hover {
+      background: rgba(255, 255, 255, 0.12);
+      text-decoration: none;
+    }
+
+    &[aria-current="page"] {
+      border-color: #fff;
+      background: #fff;
+      color: #3f1a45;
+      text-decoration: none;
+    }
+  }
+}
+
+// On phones, where the nav is below the logo: from the left, under it.
+@media (max-width: 599px) {
+  .page-header__bar .page-header__nav {
+    margin-left: -12px; // The first item's text, not its box, under the logo.
+
+    ul {
+      justify-content: flex-start;
+    }
+  }
+}
+
+// The docs pages' search field in the bar.
+.page-header__bar-search {
+  display: flex;
+  flex: 0 1 260px;
+  align-items: center;
+  gap: 8px;
+  box-sizing: border-box;
+  height: 34px;
+  margin: 0;
+  padding: 0 10px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.12);
+
+  .icon {
+    width: 16px;
+    height: 16px;
+    color: #e7c9ea;
+  }
+
+  input {
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: #fff;
+    font: inherit;
+    font-size: 14px;
+    outline: none;
+  }
+
+  input::placeholder {
+    color: #e7c9ea;
+    opacity: 1;
+  }
+
+  &:focus-within {
+    outline: 2px solid #fff;
+    outline-offset: 2px;
+  }
+}
+
+// The intro --------------------------------------------------------------------------------------
+
+$page-header-intro-bottom: 32px;
+
+.page-header__intro {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 16px;
+  padding-bottom: $page-header-intro-bottom;
+
+  h1 {
+    margin: 0;
+    color: #fff;
+    font-size: clamp(28px, 3vw, 36px);
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    line-height: 1.2;
+  }
+
+  p {
+    max-width: 720px;
+    margin: 0;
+    color: #f3e6f4;
+    font-size: 17px;
+    line-height: 1.55;
+  }
+
+  p code {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: #fff;
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    font-size: 0.9em;
+    font-weight: 700;
+  }
+
+  p a,
+  p a:visited {
+    color: #fff;
+    text-decoration: underline;
+  }
+}
+
+// With tabs, which sit on the header's bottom edge.
+.page-header--download-tabs .page-header__intro {
+  padding-bottom: 0;
+}
+
+// The Download pages' platform tabs. Without an intro above them, they end where the header of a
+// page with a two-line intro does (Plugins, Support): 8px gap + two 17px lines at 1.55 + the intro's
+// bottom padding, less the tabs' 52px.
+.page-header__tabs {
+  margin-top: calc(2 * 17px * 1.55 + #{$page-header-intro-bottom} - 52px);
+  // Scroll rather than squash or wrap on narrow screens.
+  overflow-x: auto;
+  scrollbar-width: thin;
+
+  ul {
+    display: flex;
+    gap: 4px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    flex: none;
+    margin: 0;
+  }
+
+  a,
+  a:visited {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    box-sizing: border-box;
+    height: 52px;
+    padding: 0 22px;
+    border-radius: 3px 3px 0 0;
+    background: rgba(255, 255, 255, 0.12);
+    color: #fff;
+    font-size: 16px;
+    font-weight: 500;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  a:hover {
+    background: rgba(255, 255, 255, 0.2);
+    color: #fff;
+    text-decoration: none;
+  }
+
+  a[aria-current="page"] {
+    background: #ececec; // The page's colour: the tab runs into the content.
+    color: #262626;
+  }
+
+  a:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: -4px;
+  }
+
+  a[aria-current="page"]:focus-visible {
+    outline-color: #602c68;
+  }
+}
+
+// The docs' search field and popular topics.
+.page-header__search {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  box-sizing: border-box;
+  max-width: 680px;
+  height: 48px;
+  margin: 12px 0 0;
+  padding: 0 16px;
+  border-radius: 3px;
+  background: #fff;
+  box-shadow: 0 10px 30px rgba(20, 6, 24, 0.35);
+  color: #565656;
+
+  input {
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: #262626;
+    font: inherit;
+    font-size: 17px;
+    outline: none;
+  }
+
+  input::placeholder {
+    color: #565656;
+    opacity: 1;
+  }
+
+  &:focus-within {
+    outline: 2px solid #f3e6f4;
+    outline-offset: 3px;
+  }
+}
+
+.page-header__popular {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+  color: #f3e6f4;
+  font-size: 14px;
+
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    margin: 0;
+  }
+
+  a,
+  a:visited {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.14);
+    color: #fff;
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  a:hover {
+    background: rgba(255, 255, 255, 0.24);
+    color: #fff;
+  }
+
+  a:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 2px;
+  }
+}

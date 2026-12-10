@@ -1,0 +1,23 @@
+{%- comment -%}
+  How to install a plugin, in FS-UAE 5 and in FS-UAE 3.2. include.name: the plugin's folder in the
+  example (CAPSImg if not given); include.fs5=true: only FS-UAE 5 (a plugin that needs it).
+{%- endcomment -%}
+{%- assign plugin_folder = include.name | default: "CAPSImg" %}
+<div class="plugin-install">
+  <section class="plugin-panel">
+    <h3>FS-UAE 5 <span class="plugin-alpha-badge">Alpha</span></h3>
+    <p>
+      Extract the plugin into the <code>Plugins</code> folder. To find it, choose Settings in the
+      dock, then Folders, which shows where it is, with a button that opens it.
+    </p>
+  </section>
+  {%- unless include.fs5 %}
+  <section class="plugin-panel">
+    <h3>FS-UAE 3.2</h3>
+    <p>
+      Extract the plugin into <code>Documents/FS-UAE/Plugins</code>, for example as
+      <code>Documents/FS-UAE/Plugins/{{ plugin_folder }}</code>.
+    </p>
+  </section>
+  {%- endunless %}
+</div>

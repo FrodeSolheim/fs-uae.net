@@ -1,76 +1,158 @@
 ---
 layout: home
-skip_title_in_header: true
+# The screenshot in the hero (16:9). TODO: a screenshot of FS-UAE 5.
+screenshot: /s/images/fs-uae/front2.png.v/UFWz6FcRIbwfbhgRPL3XHg94cHw/front2.png
+screenshot_alt: FS-UAE Arcade's game browser
 ---
+{%- assign stable = site.data.releases.stable -%}
+{%- assign alpha = site.data.releases.alpha -%}
+{%- assign pill_tags = "release,alpha,plugin" | split: "," -%}
 
-<div class="hero-bg">
-  <div class="wrapper">
-    <section class="hero">
-      <div class="text">
-        <div class="title-with-icon">
-          <img src="/assets/icons/fs-uae/64.png" width="64" height="64" alt="" />
-          <h1>FS-UAE</h1>
-        </div>
-        <div>The cross-platform Amiga emulator for Windows, macOS and Linux, with a particular focus on games. A user-friendly and database driven launcher, and an arcade mode frontend is also available.</div>
-        <div>
-          <div class="button">
-            <a href="/download/">Download</a>
-          </div>
-        </div>
-        <div class="normal-font-size">
-          Latest version: <span class="version"><b>3.2.35</b></span
-          ><!-- (2025-09-07)-->
-        </div>
-        <!-- <div class="normal-font-size">Released on 2025-09-07.</div>-->
-      </div>
-      <div class="image">
-        <img src="/s/images/fs-uae/front2.png.v/UFWz6FcRIbwfbhgRPL3XHg94cHw/front2.png" width="1280" height="720" />
-      </div>
-    </section>
-  </div>
-</div>
+<div class="fp-hero">
+  {%- comment %} The bar of every page (the hero has the logo). {% endcomment %}
+  {%- include site-bar.html logo=false class="page-header__bar--home" %}
 
-<div class="notification">
-  <div class="wrapper">An early alpha release of <b>FS-UAE 5</b> is now available for Windows, macOS and Linux (incl. Raspberry Pi). <a href="https://eab.abime.net/showthread.php?t=121244">Read more here</a> if you want to try it!</div>
-</div>
-
-<div class="page-content">
-  <div class="wrapper">
-    <div class="two-columns">
-      <div class="column">
-        <h2>Latest news</h2>
-        <ul>
-          {%- for post in site.posts limit: 5 -%}
-          <li>
-            <span class="post-date">{{ post.date | date: "%Y-%m-%d" }}</span>
-            &mdash; <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
-          </li>
-          {%- endfor -%}
-        </ul>
+  <div class="fp-wrap fp-hero-row">
+    <div class="fp-hero-text">
+      <h1>{% include fs-uae-lockup.html class="fp-lockup" id="hero" %}</h1>
+      <p>
+        For Windows, macOS and Linux, with a particular focus on games. Free and open source, based
+        on the emulation code from WinUAE.
+      </p>
+      <div class="fp-hero-buttons">
+        <a class="fp-btn fp-btn-primary" href="{{ stable.url | relative_url }}">
+          {%- include icon.html name="download" -%}
+          Download {{ stable.version }}
+        </a>
+        <a class="fp-btn fp-btn-secondary" href="{{ alpha.url }}">
+          <span class="fp-alpha-badge">Alpha</span>
+          Try FS-UAE {{ alpha.version }}
+        </a>
       </div>
-      <div class="column">
-        <h2>Links</h2>
-        <ul>
-          <li>
-            <a href="http://www.amigaforever.com" title="Purchase legal kickstarts">Amiga Forever</a>
-            &mdash; Purchase legal kickstart ROMs
-          </li>
-          <li>
-            <a href="https://crowdin.net/project/fs-uae" title="Translation project for FS-UAE">Crowdin project page</a>
-            &mdash; Translations for FS-UAE
-          </li>
-          <li>
-            <a href="http://eab.abime.net/forumdisplay.php?f=122" title="Support and Amiga hardware forums">English Amiga Board</a>
-            &mdash; Support and Amiga hardware forums
-          </li>
-          <li>
-            <a href="https://github.com/FrodeSolheim" title="Source code for FS-UAE and Launcher">GitHub account</a>
-            &mdash; Source code for <a href="https://github.com/FrodeSolheim/fs-uae">FS-UAE</a> and
-            <a href="https://github.com/FrodeSolheim/fs-uae-launcher">Launcher</a>
-          </li>
-          <li><a href="https://openretro.org/" title="Online game database">OpenRetro</a> &mdash; Online game database</li>
-        </ul>
+    </div>
+
+    <div class="fp-hero-image">
+      <div class="fp-screenshot">
+        {%- if page.screenshot -%}
+        <img src="{{ page.screenshot | relative_url }}" width="960" height="540" alt="{{ page.screenshot_alt }}" />
+        {%- else -%}
+        <span class="fp-screenshot-todo">TODO: screenshot of FS-UAE 5</span>
+        {%- endif -%}
       </div>
     </div>
   </div>
 </div>
+
+<main class="fp-wrap fp-main">
+  <section class="fp-news" aria-labelledby="fp-news-heading">
+    <div class="fp-section-head">
+      <h2 id="fp-news-heading">News</h2>
+      <a href="/news/">All news</a>
+    </div>
+
+    {%- for post in site.posts limit: 3 -%}
+    {%- comment -%}
+      The intro: the post's description, or else the start of the post, cut at a word to about 300
+      characters. (Jekyll's own excerpt, the first paragraph, is often a lead-in such as "Latest
+      changes include:".)
+    {%- endcomment -%}
+    {%- assign intro = post.description | default: post.content | strip_html | normalize_whitespace -%}
+    {%- if intro.size > 300 -%}
+      {%- assign words = intro | truncate: 300, "" | split: " " | pop -%}
+      {%- assign intro = words | join: " " | append: "…" -%}
+    {%- endif %}
+    <article class="fp-card">
+      {%- if post.image %}
+      <a class="fp-thumb" href="{{ post.url | relative_url }}" tabindex="-1" aria-hidden="true">
+        <img src="{{ post.image | relative_url }}" alt="" loading="lazy" />
+      </a>
+      {%- endif %}
+      <div class="fp-card-text">
+        <div class="fp-meta">
+          <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y-%m-%d" }}</time>
+          {%- for tag in pill_tags -%}
+          {%- if post.tags contains tag %}
+          <span class="fp-pill fp-pill-{{ tag }}">{{ tag | capitalize }}</span>
+          {%- endif -%}
+          {%- endfor %}
+        </div>
+        <h3><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></h3>
+        <p>{{ intro }}</p>
+        <a class="fp-read-more" href="{{ post.url | relative_url }}"
+          >Read more<span class="fp-visually-hidden">: {{ post.title | escape }}</span> <span aria-hidden="true">→</span></a
+        >
+      </div>
+    </article>
+    {%- endfor %}
+
+    <h3 class="fp-earlier-head">Earlier</h3>
+    <ul class="fp-earlier">
+      {%- for post in site.posts offset: 3 limit: 3 %}
+      <li>
+        <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y-%m-%d" }}</time>
+        <a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a>
+      </li>
+      {%- endfor %}
+    </ul>
+  </section>
+
+  <aside class="fp-side">
+    <section class="fp-side-section" aria-labelledby="fp-download-heading">
+      <h2 id="fp-download-heading">Download</h2>
+      <div class="fp-download">
+        <a class="fp-dl fp-dl-stable" href="{{ stable.url | relative_url }}">
+          <span class="fp-dl-text">
+            <strong>FS-UAE {{ stable.version }}</strong>
+            <span>Stable · recommended</span>
+          </span>
+          {%- include icon.html name="download" -%}
+        </a>
+        <a class="fp-dl fp-dl-alpha" href="{{ alpha.url }}">
+          <span class="fp-dl-text">
+            <strong>FS-UAE {{ alpha.version }}</strong>
+            <span>Alpha · new interface, unfinished</span>
+          </span>
+          {%- include icon.html name="download" -%}
+        </a>
+        <p class="fp-platforms">Windows, macOS and Linux · <a href="/download/">All platforms and versions</a></p>
+      </div>
+    </section>
+
+    <section class="fp-side-section" aria-labelledby="fp-start-heading">
+      <h2 id="fp-start-heading">Getting started</h2>
+      <ul class="fp-links">
+        <li>
+          <a href="/docs/3/getting-started/">
+            {%- include icon.html name="start" -%}<span>Getting started</span>
+            {%- include icon.html name="chevron" -%}
+          </a>
+        </li>
+        <li>
+          <a href="/docs/3/kickstart-roms/">
+            {%- include icon.html name="chip" -%}<span>Kickstart ROMs</span>
+            {%- include icon.html name="chevron" -%}
+          </a>
+        </li>
+        <li>
+          <a href="/docs/3/faq/">
+            {%- include icon.html name="help" -%}<span>FAQ and troubleshooting</span>
+            {%- include icon.html name="chevron" -%}
+          </a>
+        </li>
+        <li>
+          <a href="/docs/">
+            {%- include icon.html name="book" -%}<span>All documentation</span>
+            {%- include icon.html name="chevron" -%}
+          </a>
+        </li>
+      </ul>
+    </section>
+
+    <section class="fp-support" aria-label="Support FS-UAE">
+      <p>No ads, no paid promotions and no tracking. The project is funded by donations from people like you.</p>
+      <a href="/donate/">Donate <span aria-hidden="true">→</span></a>
+    </section>
+  </aside>
+</main>
+
+{% include footer.html %}

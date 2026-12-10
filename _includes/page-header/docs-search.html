@@ -1,0 +1,19 @@
+{%- comment -%}
+  The docs' search field (it opens the search page, docs/search.html), and the page's popular
+  topics (page.popular: title and url) as links.
+{%- endcomment %}
+<form class="page-header__search" action="/docs/search/" method="get" role="search">
+  <label class="visually-hidden" for="page-header-search">Search the docs</label>
+  {%- include icon.html name="search" %}
+  <input id="page-header-search" type="search" name="q" placeholder="Search the docs" />
+</form>
+{%- if page.popular %}
+<div class="page-header__popular">
+  <span>Popular:</span>
+  <ul>
+    {%- for link in page.popular %}
+    <li><a href="{{ link.url }}">{{ link.title }}</a></li>
+    {%- endfor %}
+  </ul>
+</div>
+{%- endif %}

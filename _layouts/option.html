@@ -1,9 +1,17 @@
 ---
 layout: default
 ---
+{%- comment -%} A configuration option's page in the docs (see the docs layout). {%- endcomment -%}
+{%- assign docs_content = content -%}
+{%- if page.docs_version -%}
+  {%- assign docs_prefix = 'href="/docs/' | append: page.docs_version | append: '/' -%}
+  {%- assign docs_doubled = docs_prefix | append: page.docs_version | append: '/' -%}
+  {%- assign docs_content = content | replace: 'href="/docs/', docs_prefix | replace: docs_doubled, docs_prefix -%}
+{%- endif %}
 
 <div class="docs-two-columns">
-  <div class="docs-main-column">
+  <div class="docs-main-column" data-pagefind-body data-pagefind-meta="title:{{ page.title | escape }}">
+    {% include docs-version-banner.html %}
     {% if page.title %}
       <h1>{{ page.title }}</h1>
     {% endif %}
@@ -27,7 +35,7 @@ layout: default
       {% endif %}
     </p>
 
-    {{ content }}
+    {{ docs_content }}
   </div>
   <div class="docs-sidebar-column">
     {% include docs-menu.html %}

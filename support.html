@@ -1,0 +1,113 @@
+---
+layout: default
+title: Get help with FS-UAE
+permalink: support/
+intro: Stuck, or found a bug? The quickest answers usually come from the documentation or from the friendly people on the forum.
+body_class: support-page
+nav_section: support
+# The docs pages for the first step.
+docs:
+  - title: FAQ and troubleshooting
+    subtitle: The most common problems, solved
+    url: /docs/3/faq/
+    icon: help
+  - title: Getting started
+    subtitle: Set up FS-UAE step by step
+    url: /docs/3/getting-started/
+    icon: start
+  - title: Kickstart ROMs
+    subtitle: Which ROM each model needs
+    url: /docs/3/kickstart-roms/
+    icon: chip
+  - title: All documentation
+    subtitle: Search every topic
+    url: /docs/
+    icon: book
+forum: https://eab.abime.net/forumdisplay.php?f=122
+---
+{%- comment -%}
+  Support: three steps, each a section with a numbered heading (the number is only for the eye: the
+  headings say the order). Styles in assets/_support.scss.
+{%- endcomment %}
+<div class="support">
+  <section aria-labelledby="support-docs">
+    <h2 id="support-docs"><span class="support-step" aria-hidden="true">1</span>Check the docs first</h2>
+    <ul class="support-docs">
+      {%- for doc in page.docs %}
+      <li>
+        <a class="support-card support-doc" href="{{ doc.url }}">
+          {%- include icon.html name=doc.icon %}
+          <span><strong>{{ doc.title }}</strong><span>{{ doc.subtitle }}</span></span>
+        </a>
+      </li>
+      {%- endfor %}
+    </ul>
+  </section>
+
+  <section aria-labelledby="support-community">
+    <h2 id="support-community"><span class="support-step" aria-hidden="true">2</span>Ask the community</h2>
+    <div class="support-row">
+      <div class="support-card support-forum">
+        <div class="support-forum__title">
+          {%- include icon.html name="forum" %}
+          <h3>The FS-UAE forum</h3>
+          <span class="support-pill">Best place to ask</span>
+        </div>
+        <p>
+          The support.FS-UAE forum on the English Amiga Board is the main place for questions, bug
+          reports and development news. Others can jump in to help, the answers stay around for the
+          next person, and many knowledgeable Amiga people read it.
+        </p>
+        <a class="support-button" href="{{ page.forum }}">
+          Go to the forum
+          {%- include icon.html name="external" -%}
+        </a>
+      </div>
+      <div class="support-column">
+        <div class="support-card support-small">
+          <div class="support-small__title">
+            {%- include icon.html name="chat" %}
+            <h3>Discord</h3>
+          </div>
+          <p>Chat about FS-UAE and follow development more closely.</p>
+          <a class="support-link" href="/discord/">Join the Discord <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="support-card support-small">
+          <div class="support-small__title">
+            {%- include icon.html name="mail" %}
+            <h3>E-mail</h3>
+          </div>
+          <p>You can write to me directly, but please use the forum for support questions when you can.</p>
+          <a class="support-email" href="mailto:frode@fs-uae.net">frode@fs-uae.net</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="support-report">
+    <h2 id="support-report"><span class="support-step" aria-hidden="true">3</span>Reporting a problem</h2>
+    <div class="support-row">
+      <div class="support-card support-checklist">
+        <p>Start a new thread on the forum and include:</p>
+        <ul>
+          <li>{% include icon.html name="check" %}<span>What you were trying to do, what you expected, and what happened instead.</span></li>
+          <li>{% include icon.html name="check" %}<span>The FS-UAE version, and your operating system and its version.</span></li>
+          <li>{% include icon.html name="check" %}<span>The Amiga model and the game or disk you were running.</span></li>
+          <li>{% include icon.html name="check" %}<span>The log file, attached to your post.</span></li>
+        </ul>
+      </div>
+      <div class="support-notice">
+        <div class="support-small__title">
+          {%- include icon.html name="file" %}
+          <h3>Attach the log file</h3>
+        </div>
+        <p>
+          When the problem happens while running FS-UAE, the log file usually tells us what went
+          wrong: <code>fs-uae.log.txt</code> for FS-UAE 3, or <code>FS-UAE-5.log.txt</code> for
+          FS-UAE 5.
+        </p>
+        <a class="support-link" href="/logging/">Where to find the log file <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+</div>

@@ -1,0 +1,11 @@
+# The versions that the front page offers. Update them here when a version is released.
+
+# The stable version, which the download pages (/download/) have.
+stable:
+  version: 3.2.35
+  url: /download/
+
+# The FS-UAE 5 alpha, from its GitHub release.
+alpha:
+  version: 5.0.8
+  url: https://github.com/FrodeSolheim/fs-uae/releases/tag/v5.0.8

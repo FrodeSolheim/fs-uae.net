@@ -1,0 +1,37 @@
+{%- comment -%}
+  The FS-UAE 5 logo lockup, with the proportions of the About window in FS-UAE 5: the app icon
+  (od-fs/Resources/Icons/FS-UAE/Scalable.svg in FS-UAE, made from the logo master: 128 units, with
+  the tile from 12 to 116) scaled to 92 units, and the name and "Amiga emulator" beside it. CSS
+  sets its width (the class).
+
+  Parameters: class; id, a prefix for its gradient's and filter's ids (needed if a page has two);
+  shadow=false, without the logo's drop shadow (for small sizes); tile, the tile's colour;
+  decorative=true, hidden from screen readers (when a link around it has the label).
+{%- endcomment -%}
+{%- assign lockup_id = include.id | default: "lockup" -%}
+<svg class="{{ include.class }}" {% if include.decorative %}aria-hidden="true" focusable="false"{% else %}role="img" aria-label="FS-UAE, Amiga emulator"{% endif %} viewBox="0 0 308 92" width="308" height="92">
+  <defs>
+    <linearGradient id="{{ lockup_id }}-rainbow" gradientUnits="userSpaceOnUse" x1="0" y1="240.64" x2="0" y2="783.36">
+      <stop offset="0.0" stop-color="#ff3b30"/>
+      <stop offset="0.2" stop-color="#ff9f0a"/>
+      <stop offset="0.4" stop-color="#ffd60a"/>
+      <stop offset="0.6" stop-color="#2fd15a"/>
+      <stop offset="0.8" stop-color="#2fd3ff"/>
+      <stop offset="1.0" stop-color="#1e6bff"/>
+    </linearGradient>
+    {%- unless include.shadow == false %}
+    <filter id="{{ lockup_id }}-shadow" x="-40%" y="-40%" width="180%" height="190%">
+      <feDropShadow dx="0" dy="6" stdDeviation="7" flood-color="#000" flood-opacity="0.4"/>
+    </filter>
+    {%- endunless %}
+  </defs>
+  <g{% unless include.shadow == false %} filter="url(#{{ lockup_id }}-shadow)"{% endunless %} transform="scale(0.71875)">
+    <path fill="{{ include.tile | default: '#521a5a' }}" d="M47.930 12.000L80.070 12.000C90.416 12.000 95.589 12.000 101.157 13.761C107.237 15.974 112.026 20.763 114.239 26.843C116.000 32.411 116.000 37.584 116.000 47.930L116.000 80.070C116.000 90.416 116.000 95.589 114.239 101.157C112.026 107.237 107.237 112.026 101.157 114.239C95.589 116.000 90.416 116.000 80.070 116.000L47.930 116.000C37.584 116.000 32.411 116.000 26.843 114.239C20.763 112.026 15.974 107.237 13.761 101.157C12.000 95.589 12.000 90.416 12.000 80.070L12.000 47.930C12.000 37.584 12.000 32.411 13.761 26.843C15.974 20.763 20.763 15.974 26.843 13.761C32.411 12.000 37.584 12.000 47.930 12.000Z"/>
+    <g transform="translate(12 12) scale(0.101562)" fill="url(#{{ lockup_id }}-rainbow)">
+      <polygon points="184.1,783.4 410.2,240.6 839.9,240.6 790.7,358.5 489.2,358.5 312.2,783.4"/>
+      <polygon points="372.6,783.4 524.4,418.8 765.6,418.8 716.5,536.7 603.4,536.7 500.7,783.4"/>
+    </g>
+  </g>
+  <text x="112" y="59.33" fill="#fff" font-family="Orbitron, Inter, system-ui, sans-serif" font-weight="900" font-size="37" letter-spacing="2">FS-UAE</text>
+  <text x="113" y="83.03" fill="#e7c9ea" font-family="Inter, system-ui, sans-serif" font-weight="500" font-size="15" letter-spacing="1">Amiga emulator</text>
+</svg>

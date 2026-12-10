@@ -1,0 +1,322 @@
+// The Support page (support.html).
+
+.support-page .page-content {
+  padding-top: 40px;
+  padding-bottom: 72px;
+}
+
+.support {
+  display: flex;
+  flex-direction: column;
+  gap: 44px;
+  color: #262626;
+  font-family: Inter, system-ui, sans-serif;
+
+  h2 {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 0 0 16px;
+    color: #262626;
+    font-size: 18px;
+    font-weight: 800;
+    line-height: 1.6;
+  }
+
+  h3 {
+    margin: 0;
+    color: #262626;
+  }
+
+  p {
+    margin: 0;
+  }
+
+  ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    margin: 0;
+  }
+
+  a,
+  a:visited {
+    color: #602c68;
+  }
+
+  a:hover {
+    color: #3f1a45;
+  }
+
+  a:focus-visible {
+    outline: 2px solid #602c68;
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+
+  code {
+    padding: 0;
+    border: 0;
+    background: none;
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+  .icon {
+    flex: none;
+    width: 20px;
+    height: 20px;
+    color: #602c68;
+  }
+}
+
+.support-step {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: #602c68;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.support-card {
+  box-sizing: border-box;
+  border: 1px solid #d8d8d8;
+  border-radius: 2px;
+  background: #f8f8f8;
+}
+
+.support-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+// 1. The docs.
+ul.support-docs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+  gap: 12px;
+}
+
+.support a.support-doc {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 100%;
+  padding: 14px 16px;
+  color: #262626;
+  line-height: 1.4;
+  text-decoration: none;
+
+  > span {
+    display: flex;
+    flex-direction: column;
+  }
+
+  span span {
+    color: #565656;
+    font-size: 14px;
+  }
+
+  &:hover {
+    border-color: #602c68;
+    color: #262626;
+  }
+}
+
+// 2. The community.
+.support-forum {
+  display: flex;
+  flex: 2 1 460px;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+  padding: 26px 28px 28px;
+  border-top: 3px solid #602c68;
+
+  p {
+    color: #3a3a3a;
+    font-size: 16px;
+    line-height: 1.6;
+  }
+}
+
+.support-forum__title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+
+  .support & .icon {
+    width: 26px;
+    height: 26px;
+  }
+
+  h3 {
+    font-size: 22px;
+    font-weight: 800;
+  }
+}
+
+.support-pill {
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: #efe3f1;
+  color: #602c68;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.support a.support-button {
+  display: inline-flex;
+  align-self: flex-start;
+  align-items: center;
+  gap: 10px;
+  box-sizing: border-box;
+  height: 48px;
+  padding: 0 22px;
+  border: 1px solid #4a2050;
+  border-radius: 2px;
+  background: #602c68;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 700;
+  text-decoration: none;
+
+  .icon {
+    width: 18px;
+    height: 18px;
+    color: #fff;
+  }
+
+  &:hover {
+    background: #3f1a45;
+    color: #fff;
+  }
+}
+
+// The Discord and e-mail cards, as high as each other.
+.support-column {
+  display: grid;
+  flex: 1 1 300px;
+  grid-auto-rows: 1fr;
+  gap: 16px;
+  min-width: 0;
+}
+
+.support-small {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 20px 22px;
+
+  p {
+    color: #3a3a3a;
+    font-size: 15px;
+    line-height: 1.55;
+  }
+}
+
+.support-small__title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  .support & .icon {
+    width: 22px;
+    height: 22px;
+  }
+
+  h3 {
+    font-size: 18px;
+    font-weight: 800;
+  }
+}
+
+.support .support-link {
+  font-weight: 700;
+}
+
+.support a.support-email {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+// 3. Reporting a problem.
+.support-checklist {
+  display: flex;
+  flex: 2 1 460px;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+  padding: 24px 28px;
+  font-size: 16px;
+  line-height: 1.55;
+
+  ul {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    color: #3a3a3a;
+  }
+
+  .support & .icon {
+    width: 18px;
+    height: 18px;
+    margin-top: 3px;
+  }
+}
+
+.support-notice {
+  display: flex;
+  flex: 1 1 300px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  box-sizing: border-box;
+  min-width: 0;
+  padding: 22px 24px;
+  border: 1px solid #d9a21b;
+  border-radius: 2px;
+  background: #fff4d6;
+  color: #3d2c00;
+
+  .support & h3 {
+    color: #3d2c00;
+    font-size: 17px;
+  }
+
+  .support & .icon {
+    color: #8a5a00;
+  }
+
+  p {
+    font-size: 15px;
+    line-height: 1.55;
+  }
+
+  .support & a,
+  .support & a:visited {
+    color: #3d2c00;
+  }
+}

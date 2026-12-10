@@ -1,50 +1,107 @@
-.fs-site-footer {
-  background-color: #333333;
-  /* border-top: 4px solid #666666; */
-  color: #999999;
+// The footer of every page (_includes/footer.html), the front page's too.
+
+// (minima has a .site-footer of its own, with 30px padding above and below: the padding is on the
+// inner box instead.)
+.site-footer {
+  padding: 0;
+  border-top: 1px solid #d0d0d0;
+  background: #e4e4e4;
+  color: #3a3a3a;
+  font-family: Inter, system-ui, sans-serif;
   font-size: 14px;
-  /* line-height: 1.5; */
-  /* margin-left: -32px;
-          margin-right: -32px; */
-  // padding: 32px;
-  padding-top: 24px;
-  padding-bottom: 12px;
+  line-height: 1.55;
+
+  p {
+    margin: 0;
+  }
+
+  a,
+  a:visited {
+    color: #602c68;
+  }
+
+  a:hover {
+    color: #3f1a45;
+  }
+
+  a:focus-visible {
+    outline: 2px solid #602c68;
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
 }
 
-.fs-site-footer-columns {
+.site-footer__inner {
+  box-sizing: content-box;
   display: flex;
-  // argin: 0px -32px;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 1240px;
+  margin-right: auto;
+  margin-left: auto;
+  padding: 28px 24px 32px;
+}
+
+// The wordmark and the links on one baseline: Orbitron's and Inter's line boxes differ (and
+// differently between systems), so centring their boxes does not line up the letters.
+.site-footer__top {
+  display: flex;
   flex-wrap: wrap;
-  column-gap: 6vw;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px 24px;
+
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 20px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    margin: 0;
+  }
+
+  .site-footer & a {
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .site-footer & a:hover {
+    text-decoration: underline;
+  }
 }
 
-.fs-site-footer-column {
-  flex-basis: 0;
-  flex-grow: 1;
-  // flex-basis: 100%;
-  flex-basis: 320px;
-  // margin: 0px 32px;
+.site-footer a.site-footer__wordmark,
+.site-footer a.site-footer__wordmark:visited {
+  color: #262626;
+  font-family: Orbitron, Inter, system-ui, sans-serif;
+  font-size: 16px;
+  font-weight: 900;
+  letter-spacing: 1px;
+  text-decoration: none;
 }
 
-.fs-site-footer h4 {
-  font-size: 20px;
-  font-weight: medium;
-}
+// The two paragraphs side by side where there is room.
+.site-footer__text {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 48px;
 
-.fs-site-footer p {
-  color: #999999;
-}
+  p {
+    flex: 1 1 360px;
+  }
 
-.fs-site-footer ul {
-  color: #999999;
-  padding: 0px;
-  line-height: 1.6;
-  list-style: none;
-  margin: 16px 0px; /* Paragraph (p) margin */
-}
+  // Links in the text underlined, as in the pages' text (and on the front page too).
+  .site-footer & a {
+    text-decoration: underline;
+    text-decoration-color: rgba(96, 44, 104, 0.35);
+    text-underline-offset: 3px;
+  }
 
-.fs-site-footer ul li {
-  line-height: 1.6;
-  list-style: none;
-  margin-bottom: 10px;
+  .site-footer & a:hover {
+    text-decoration-color: currentColor;
+  }
 }

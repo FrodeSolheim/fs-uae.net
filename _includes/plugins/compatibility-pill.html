@@ -1,0 +1,6 @@
+{%- comment -%} Which FS-UAE versions a plugin (include.plugin) works with. {%- endcomment -%}
+{%- if include.plugin.compatibility == "fs5" -%}
+<span class="plugin-pill plugin-pill--fs5">Needs {{ include.plugin.min_version | default: site.data.releases.alpha.version }} alpha</span>
+{%- else -%}
+<span class="plugin-pill plugin-pill--both">FS-UAE 3.2 and 5</span>
+{%- endif -%}

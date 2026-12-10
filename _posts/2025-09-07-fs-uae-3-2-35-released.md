@@ -1,6 +1,7 @@
 ---
 layout: post
 title: FS-UAE 3.2.35 released
+tags: [release]
 ---
 
 Version 3.2.35:

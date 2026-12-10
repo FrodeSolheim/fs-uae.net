@@ -1,0 +1,551 @@
+// The front page (index.html, layout "home"). Everything is under body.front, so that it does not
+// change the other pages, and wins over minima's styles.
+
+// Inter, JetBrains Mono and Orbitron, as FS-UAE 5 has them (od-fs/Resources/Fonts), cut to Latin.
+@font-face {
+  font-family: "Inter";
+  src: url("/assets/fonts/Inter-Latin.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("/assets/fonts/JetBrainsMono-Latin.woff2") format("woff2");
+  font-weight: 100 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Orbitron";
+  src: url("/assets/fonts/Orbitron-Black-Latin.woff2") format("woff2");
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+$fp-plum: #602c68;
+$fp-plum-dark: #3f1a45;
+$fp-plum-light: #e7c9ea;
+$fp-background: #ececec;
+$fp-card: #f8f8f8;
+$fp-border: #d8d8d8;
+$fp-text: #262626;
+$fp-text-secondary: #3a3a3a;
+$fp-text-muted: #565656;
+$fp-quiet-box: #e4e4e4;
+
+$fp-sans: Inter, system-ui, sans-serif;
+$fp-mono: "JetBrains Mono", ui-monospace, monospace;
+
+@mixin fp-card {
+  background: $fp-card;
+  border: 1px solid $fp-border;
+  border-radius: 2px;
+}
+
+body.front {
+  margin: 0;
+  background: $fp-background;
+  color: $fp-text;
+  font-family: $fp-sans;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.5;
+
+  h1,
+  h2,
+  h3,
+  p,
+  ul {
+    margin: 0;
+  }
+
+  ul {
+    padding: 0;
+    list-style: none;
+  }
+
+  a,
+  a:visited {
+    color: $fp-plum;
+    text-decoration: none;
+  }
+
+  a:hover {
+    color: $fp-plum-dark;
+    text-decoration: underline;
+  }
+
+  a:focus-visible {
+    outline: 2px solid $fp-plum;
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+
+  img {
+    display: block;
+    max-width: 100%;
+  }
+
+  .fp-visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  .icon {
+    flex: none;
+    width: 20px;
+    height: 20px;
+  }
+
+  // The content column.
+  .fp-wrap {
+    max-width: 1240px;
+    margin-right: auto;
+    margin-left: auto;
+    padding-right: 24px;
+    padding-left: 24px;
+  }
+
+  // Hero ----------------------------------------------------------------------------------------
+
+  .fp-hero {
+    background: linear-gradient(180deg, #2a0d30 0%, #43184b 40%, #602c68 100%);
+    color: #fff;
+
+    a:focus-visible {
+      outline-color: #fff;
+    }
+  }
+
+  .fp-hero-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 48px;
+    padding-top: 24px;
+    padding-bottom: 32px;
+  }
+
+  // At the top of the row, with the logo's tile level with the top of the screenshot: centred on
+  // the screenshot, the column has the menu's height of empty space above it on the left, and
+  // looks low in the hero.
+  .fp-hero-text {
+    align-self: flex-start;
+    display: flex;
+    flex: 1 1 560px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
+    min-width: 0;
+
+    p {
+      max-width: 540px;
+      color: #f3e6f4;
+      font-size: 17px;
+      line-height: 1.55;
+    }
+  }
+
+  // The lockup's parts scale together; the logo's shadow may reach outside the view box. The icon
+  // has 12 of its 128 units above the tile, so the column would look low beside the screenshot:
+  // the negative margin takes them away, so that what is seen is centred.
+  .fp-lockup {
+    --fp-lockup-width: clamp(240px, 26vw, 380px);
+    display: block;
+    width: var(--fp-lockup-width);
+    height: auto;
+    margin-top: calc(var(--fp-lockup-width) * -0.028); // 12 / 128 * 92 units of the 308 wide
+    overflow: visible;
+  }
+
+  .fp-hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .fp-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    box-sizing: border-box;
+    height: 40px;
+    padding: 0 18px;
+    border-radius: 2px;
+    font-size: 15px;
+    font-weight: 700;
+    white-space: nowrap;
+
+    &:hover {
+      text-decoration: none;
+    }
+  }
+
+  .fp-btn-primary,
+  .fp-btn-primary:visited {
+    background: #fff;
+    color: $fp-plum-dark;
+
+    &:hover {
+      background: #f3e6f4;
+      color: $fp-plum-dark;
+    }
+  }
+
+  .fp-btn-secondary,
+  .fp-btn-secondary:visited {
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    color: #fff;
+
+    &:hover {
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+    }
+  }
+
+  .fp-alpha-badge {
+    padding: 1px 6px;
+    border-radius: 2px;
+    background: #f0c43c;
+    color: #3d2c00;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    line-height: 1.5;
+    text-transform: uppercase;
+  }
+
+  .fp-hero-image {
+    flex: 0 1 480px;
+    min-width: 0;
+  }
+
+  .fp-screenshot {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    aspect-ratio: 16 / 9;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 4px;
+    background: rgba(255, 255, 255, 0.06);
+    box-shadow: 0 20px 50px rgba(20, 6, 24, 0.45);
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+
+  .fp-screenshot-todo {
+    color: $fp-plum-light;
+    font-size: 14px;
+  }
+
+  // Main area -----------------------------------------------------------------------------------
+
+  .fp-main {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 48px;
+    padding-top: 40px;
+    padding-bottom: 72px;
+  }
+
+  // "News", "Download" and "Getting started".
+  h2 {
+    color: $fp-text;
+    font-size: 18px;
+    font-weight: 800;
+    line-height: 1.6;
+  }
+
+  .fp-news {
+    display: flex;
+    flex: 999 1 640px;
+    flex-direction: column;
+    gap: 16px;
+    min-width: 0;
+  }
+
+  // The same height as the side column's headings, so that the first card and the download box
+  // start at the same height.
+  .fp-section-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 16px;
+    height: 28.8px; // The h2's line height.
+
+    a {
+      font-size: 15px;
+      font-weight: 600;
+    }
+  }
+
+  .fp-card {
+    @include fp-card;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px 24px;
+    padding: 20px;
+  }
+
+  .fp-thumb {
+    flex: 0 0 184px;
+    aspect-ratio: 4 / 3;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+
+  .fp-card-text {
+    display: flex;
+    flex: 1 1 320px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    min-width: 0;
+
+    h3 {
+      font-size: 21px;
+      font-weight: 800;
+      line-height: 1.3;
+
+      a,
+      a:visited {
+        color: $fp-text;
+      }
+
+      a:hover {
+        color: $fp-plum;
+      }
+    }
+
+    p {
+      color: $fp-text-secondary;
+      font-size: 15px;
+      line-height: 1.55;
+      overflow-wrap: anywhere;
+    }
+  }
+
+  .fp-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 8px;
+  }
+
+  time {
+    color: $fp-text-muted;
+    font-family: $fp-mono;
+    font-size: 13px;
+    font-weight: 500;
+  }
+
+  .fp-pill {
+    padding: 1px 8px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.5;
+  }
+
+  .fp-pill-plugin {
+    background: #efe3f1;
+    color: #602c68;
+  }
+
+  .fp-pill-release {
+    background: #e3ecf8;
+    color: #2d5590;
+  }
+
+  .fp-pill-alpha {
+    background: #fdebba;
+    color: #7a5000;
+  }
+
+  .fp-read-more {
+    font-size: 14px;
+    font-weight: 700;
+  }
+
+  .fp-earlier-head {
+    margin-top: 8px;
+    color: $fp-text-muted;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .fp-earlier li {
+    display: flex;
+    align-items: baseline;
+    padding: 12px 0;
+    border-bottom: 1px solid $fp-border;
+
+    time {
+      flex: none;
+      width: 104px;
+    }
+
+    a {
+      min-width: 0;
+      font-weight: 600;
+    }
+  }
+
+  // Side column ---------------------------------------------------------------------------------
+
+  .fp-side {
+    display: flex;
+    flex: 1 1 380px;
+    flex-direction: column;
+    gap: 24px;
+    min-width: 0;
+  }
+
+  .fp-side-section {
+    display: flex;
+    flex-direction: column;
+    gap: 16px; // As between the news column's heading and first card.
+  }
+
+  // The download links, each a box of its own, and the platforms line under them.
+  .fp-download {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .fp-dl {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 18px;
+    border-radius: 2px;
+
+    &:hover {
+      text-decoration: none;
+    }
+  }
+
+  .fp-dl-text {
+    display: flex;
+    flex-direction: column;
+
+    strong {
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    span {
+      font-size: 13px;
+    }
+  }
+
+  .fp-dl-stable,
+  .fp-dl-stable:visited {
+    background: $fp-plum;
+    color: #fff;
+
+    .fp-dl-text span {
+      color: $fp-plum-light;
+    }
+
+    &:hover {
+      background: $fp-plum-dark;
+      color: #fff;
+    }
+  }
+
+  .fp-dl-alpha,
+  .fp-dl-alpha:visited {
+    border: 1px solid #bebebe;
+    background: linear-gradient(#f3f3f3, #e3e3e3);
+    box-shadow: inset 0 1px 0 #fff;
+    color: $fp-text;
+
+    .fp-dl-text span {
+      color: $fp-text-muted;
+    }
+
+    &:hover {
+      background: linear-gradient(#f8f8f8, #e8e8e8);
+      color: $fp-text;
+    }
+  }
+
+  .fp-platforms {
+    color: $fp-text-muted;
+    font-size: 14px;
+  }
+
+  .fp-links {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    a,
+    a:visited {
+      @include fp-card;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 14px;
+      color: $fp-text;
+      font-weight: 700;
+    }
+
+    a:hover {
+      border-color: $fp-plum;
+      color: $fp-plum;
+      text-decoration: none;
+    }
+
+    span {
+      flex: 1;
+    }
+
+    .icon {
+      color: $fp-plum;
+    }
+
+    .icon-chevron {
+      width: 16px;
+      height: 16px;
+      color: $fp-text-muted;
+    }
+  }
+
+  .fp-support {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 20px 24px;
+    background: $fp-quiet-box;
+    font-size: 15px;
+    line-height: 1.55;
+
+    a {
+      font-weight: 700;
+    }
+  }
+}

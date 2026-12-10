@@ -1,0 +1,70 @@
+---
+layout: default
+body_class: plugins-page
+---
+{%- comment -%}
+  A plugin's page (_fs_plugins/<plugin>.md): its header has the name and the summary
+  (_includes/page-header.html), and below are the description (the file's content), the downloads,
+  installing, and the version history if the file has one.
+{%- endcomment %}
+<div class="plugins plugin-page">
+  <div class="plugin-pills">
+    {%- if page.coming_soon %}
+    <span class="plugin-pill plugin-pill--soon">Coming soon</span>
+    {%- endif %}
+    <span class="plugin-pill plugin-pill--category">{{ page.category }}</span>
+    {% include plugins/compatibility-pill.html plugin=page %}
+    <span class="plugin-pill plugin-pill--platforms">{{ page.platforms | join: " · " }}</span>
+  </div>
+  <p class="plugin-page__meta">
+    Version <span class="plugin-mono">{{ page.version }}</span>
+    {%- if page.requirements %} · {{ page.requirements }}{% endif %}
+  </p>
+
+  <div class="plugin-page__description">{{ content }}</div>
+
+  <section aria-labelledby="downloads">
+    <h2 id="downloads">Downloads</h2>
+    {%- if page.downloads %}
+    {%- assign by_platform = page.downloads | group_by: "platform" %}
+    {%- for platform in by_platform %}
+    <h3>{{ platform.name }}</h3>
+    {%- assign by_arch = platform.items | group_by: "arch" %}
+    {%- for arch in by_arch %}
+    <div class="fs-file-downloads">
+      {%- if arch.name != "" %}
+      <div class="fs-file-downloads-arch">{{ arch.name }}</div>
+      {%- endif %}
+      {%- for download in arch.items %}
+      <div class="fs-file-download">
+        <a class="fs-filename" href="{{ download.url }}">{{ download.url | split: "/" | last }}</a>
+      </div>
+      {%- endfor %}
+    </div>
+    {%- endfor %}
+    {%- endfor %}
+    {%- elsif page.coming_soon %}
+    <p>{{ page.title }} is coming soon: it is not out yet.</p>
+    {%- else %}
+    <p>Not available yet.</p>
+    {%- endif %}
+  </section>
+
+  <section aria-labelledby="installing">
+    <h2 id="installing">Installing</h2>
+    {%- assign plugin_fs5 = false -%}
+    {%- if page.compatibility == "fs5" -%}{%- assign plugin_fs5 = true -%}{%- endif %}
+    {% include plugins/install.html name=page.title fs5=plugin_fs5 %}
+  </section>
+
+  {%- if page.history %}
+  <section aria-labelledby="history">
+    <h2 id="history">Version history</h2>
+    <ul class="plugin-history">
+      {%- for release in page.history %}
+      <li><span class="plugin-mono">{{ release.version }}</span> {{ release.notes }}</li>
+      {%- endfor %}
+    </ul>
+  </section>
+  {%- endif %}
+</div>

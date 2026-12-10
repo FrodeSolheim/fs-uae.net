@@ -1,0 +1,36 @@
+---
+layout: default
+title: Documentation
+permalink: /docs/
+intro: How to set up and use FS-UAE, from Kickstart ROMs and controllers to every configuration option.
+header_slot: docs-search
+popular:
+  - title: Getting started
+    url: /docs/3/getting-started/
+  - title: Kickstart ROMs
+    url: /docs/3/kickstart-roms/
+  - title: Keyboard shortcuts
+    url: /docs/3/keyboard-shortcuts/
+  - title: Configuration options
+    url: /docs/3/options/
+  - title: FAQ
+    url: /docs/3/faq/
+---
+{%- comment -%}
+  The documentation's sections, a folder per version of FS-UAE (_data/docs.yml, docs/adr/0001).
+{%- endcomment -%}
+
+<p>FS-UAE 3 and FS-UAE 5 work differently in many ways, so each has its own documentation.</p>
+
+<ul class="docs-versions">
+  {%- for version in site.data.docs.versions %}
+  <li>
+    {%- if version.url %}
+    <a href="{{ version.url }}">{{ version.name }} documentation</a>
+    {%- else %}
+    <strong>{{ version.name }}</strong>
+    {%- endif %}
+    <span>{{ version.status }}{% unless version.url %}: the documentation is still to come.{% endunless %}{% if version.archived %}: an older version, no longer updated.{% endif %}</span>
+  </li>
+  {%- endfor %}
+</ul>

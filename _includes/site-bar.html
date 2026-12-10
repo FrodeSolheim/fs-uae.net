@@ -1,0 +1,37 @@
+{%- comment -%}
+  The bar at the top of every page: the logo, the site's sections and Donate. The front page has it
+  in its hero, without the logo (logo=false). The current section (page.nav_section, or else the
+  address's first folder) is marked with aria-current. News is not in it: the front page shows the
+  latest posts and links to all of them, and the footer links to them.
+
+  Parameters: logo=false; search=true, a search field for the docs between the logo and the nav;
+  tile, the logo tile's colour; class, more classes for the bar.
+{%- endcomment -%}
+{%- assign bar_parts = page.url | default: "/" | split: "/" -%}
+{%- assign bar_section = page.nav_section | default: bar_parts[1] -%}
+{%- assign bar_items = "download:Download,plugins:Plugins,docs:Docs,support:Support" | split: "," %}
+<header class="page-header__bar {{ include.class }}">
+  <div class="page-header__container page-header__bar-row">
+    {%- unless include.logo == false %}
+    <a class="page-header__logo" href="/" aria-label="FS-UAE home">
+      {%- include fs-uae-lockup.html class="page-header__lockup" id="bar" shadow=false decorative=true tile=include.tile -%}
+    </a>
+    {%- endunless %}
+    {%- if include.search %}
+    <form class="page-header__bar-search" action="/docs/search/" method="get" role="search">
+      <label class="visually-hidden" for="page-header-bar-search">Search the docs</label>
+      {%- include icon.html name="search" %}
+      <input id="page-header-bar-search" type="search" name="q" placeholder="Search the docs" />
+    </form>
+    {%- endif %}
+    <nav class="page-header__nav" aria-label="Main">
+      <ul>
+        {%- for item in bar_items %}
+        {%- assign bar_item = item | split: ":" %}
+        <li><a href="/{{ bar_item[0] }}/"{% if bar_section == bar_item[0] %} aria-current="page"{% endif %}>{{ bar_item[1] }}</a></li>
+        {%- endfor %}
+        <li><a class="page-header__donate" href="/donate/"{% if bar_section == "donate" %} aria-current="page"{% endif %}>Donate</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>

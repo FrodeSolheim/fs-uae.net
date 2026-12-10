@@ -1,0 +1,23 @@
+# The Download pages' platforms, in the header's tabs (_includes/page-header/download-tabs.html).
+platforms:
+  - name: Windows
+    url: /download/windows/
+    icon: monitor
+  - name: macOS
+    url: /download/macos/
+    icon: laptop
+  - name: Linux
+    url: /download/linux/
+    icon: terminal
+  - name: Ubuntu
+    url: /download/ubuntu/
+    icon: package
+  - name: Debian
+    url: /download/debian/
+    icon: package
+  - name: Fedora
+    url: /download/fedora/
+    icon: package
+  - name: openSUSE
+    url: /download/opensuse/
+    icon: package

@@ -1,0 +1,42 @@
+---
+layout: docs
+title: bridgeboard
+permalink: /docs/3/bridgeboard/
+---
+
+<main><h1>Bridgeboard emulation</h1>
+<p>Options (not implemented yet):</p>
+<ul>
+<li>bridgeboard=a2386sx</li>
+<li>bridgeboard_ram=8192</li>
+<li>bridgeboard_vga=cl-gd5426</li>
+<li>bridgeboard_vga_rom=5420.vbi</li>
+</ul>
+<p>A2386SX</p>
+<p>VGA: CL-GD5426 or CL-GD5429</p>
+<h2>VGA adapter</h2>
+<p>Notes:</p>
+<ul>
+<li>Needs VGA bios (for example 5420.vbi or vgabios-0.7a.cirrus.bin)</li>
+<li>BIOS setting should not matter but you must set both mono and color options
+  in pcprefs to OFF.</li>
+<li>VGA mode should be active very soon after binddrivers has run, END+F9 press
+  is required to switch screens, it does not autoswitch.</li>
+<li>With VGA enabled, both PCMono and PCColor screens are always blank (but
+  remember to still have either one open if you want working keyboard or mouse
+  input..)</li>
+</ul>
+<h2>Example configuration</h2>
+<p>No offical options yet, but bridgeboard + VGA can be enabled with config
+similar to this:</p>
+<pre><code>uae_a2386_rom_file = A2386SX 1.00 391168-01.bin
+uae_a2386_rom_options = 8M,config=
+uae_flash_file = flash.nvr
+uae_gfxcard_type = VGA
+uae_gfxcard_size = 2
+uae_x86vga_rom_file = 5420.vbi
+uae_floppy2type = 5
+</code></pre>
+<p>You might also want to disable joystick emulation:</p>
+<pre><code>joystick_port_1 = nothing
+</code></pre></main>

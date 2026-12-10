@@ -1,0 +1,31 @@
+{%- comment -%}
+  The header of the inner pages (the front page has its own hero), on its gradient:
+
+  - With page.intro (or page.summary, as the plugins' pages have) or page.header_slot: the bar, and below it the page's title (its h1, so the page's content has
+    none) and the intro, and page.header_slot if set: an include in _includes/page-header/, such
+    as the Download pages' platform tabs or the docs' search.
+  - Without: only the bar, and the page has its own h1 (docs pages, posts, the scraped pages). Docs
+    pages have a search field in the bar.
+{%- endcomment -%}
+{%- assign header_intro = page.intro | default: page.summary -%}
+{%- if header_intro or page.header_slot %}
+<div class="page-header{% if page.header_slot %} page-header--{{ page.header_slot }}{% endif %}">
+  {%- include site-bar.html %}
+  <section class="page-header__container page-header__intro">
+    <h1>{{ page.title }}</h1>
+    {%- if header_intro %}
+    <p>{{ header_intro | markdownify | remove: "<p>" | remove: "</p>" | strip }}</p>
+    {%- endif %}
+    {%- if page.header_slot %}
+    {%- include page-header/{{ page.header_slot }}.html %}
+    {%- endif %}
+  </section>
+</div>
+{%- else %}
+{%- assign header_search = false -%}
+{%- if page.docs_version or page.url == "/docs/" -%}{%- assign header_search = true -%}{%- endif -%}
+{%- if page.search_page -%}{%- assign header_search = false -%}{%- endif %}
+<div class="page-header page-header--bar-only">
+  {%- include site-bar.html search=header_search tile="#602c68" %}
+</div>
+{%- endif %}

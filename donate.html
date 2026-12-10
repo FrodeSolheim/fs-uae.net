@@ -1,70 +1,136 @@
 ---
-layout: scraped
-title: Donate to FS-UAE Development
+layout: default
+title: Support FS-UAE
 permalink: donate/
+intro: "FS-UAE is free and open source — and it will stay that way. If it brings you joy, a donation is a welcome thank-you that helps cover the costs."
+body_class: donate-page
+forum: https://eab.abime.net/forumdisplay.php?f=122
+# The "Thank you" box, linking to the contributions page, and the promise of being listed there.
+# Off until that page is up to date.
+contributions_box: false
+# Other ways to help: a card each, a link where there is somewhere to go (hidden: true leaves one
+# out for now).
+help:
+  - title: Report bugs
+    text: Or send a patch that fixes one.
+    url: /support/
+    icon: bug
+  - title: Translate FS-UAE
+    text: Help it speak your language.
+    url: /localization/
+    icon: globe
+    # Translations are not actively used right now.
+    hidden: true
+  - title: Help other users
+    text: Answer questions on the EAB forum.
+    url: https://eab.abime.net/forumdisplay.php?f=122
+    external: true
+    icon: users
+  - title: Spread the word
+    text: Share FS-UAE on forums and social media.
+    icon: megaphone
+  - title: Say thanks
+    text: A kind word on EAB or Discord goes a long way.
+    icon: smile
+  - title: Use FS-UAE
+    text: Really — that's the point of it all.
+    url: /download/
+    icon: start
 ---
+{%- comment -%}
+  Donate. GitHub Sponsors is the main option when site.donations.github_sponsors_enabled is true;
+  while it is false, PayPal (site.donations.paypal, a PayPal Donate button) takes its place.
+  Styles in assets/_donate.scss.
+{%- endcomment -%}
+{%- assign donations = site.donations -%}
+{%- capture external_icon %}{% include icon.html name="external" %}{% endcapture %}
+<div class="donate">
+  <div class="donate-column">
+    <section class="donate-section" aria-labelledby="donate-make">
+      <h2 id="donate-make">Make a donation</h2>
+      <div class="donate-card donate-main">
+        <div class="donate-intro">
+          <span class="donate-heart">{% include icon.html name="heart" %}</span>
+          <div>
+            {%- if donations.github_sponsors_enabled %}
+            <h3>Become a sponsor</h3>
+            <p>Support FS-UAE with a small monthly amount through GitHub Sponsors. Regular support is what helps the most.</p>
+            {%- else %}
+            <h3>Donate with PayPal</h3>
+            <p>Donate once or every month through PayPal, in euros. Regular support is what helps the most.</p>
+            {%- endif %}
+          </div>
+        </div>
 
+        {%- if donations.github_sponsors_enabled %}
+        <a class="donate-button donate-button--primary" href="{{ donations.github_sponsors | escape }}">
+          {%- include icon.html name="heart" -%}
+          Sponsor on GitHub
+        </a>
+        <div class="donate-paypal">
+          <p>Prefer PayPal? You can also donate through PayPal, once or every month, in euros.</p>
+          <a class="donate-button" href="{{ donations.paypal | escape }}">Donate with PayPal{{ external_icon }}</a>
+        </div>
+        {%- else %}
+        <a class="donate-button donate-button--primary" href="{{ donations.paypal | escape }}">
+          Donate with PayPal{{ external_icon }}
+        </a>
+        {%- endif %}
 
-<main>
-	<h1>Donate to FS-UAE Development</h1>
-	<p>I have been asked if there is a way to donate to FS-UAE development, and
-		now there is :) I have set up a donation system via PayPal:</p>
-	<p><a
-			href="https://www.paypal.com/cgi/webscr?cmd=_xclick&amp;no_shipping=1&amp;currency_code=EUR&lc=US&amp;business=fs-uae%40fengestad.no&amp;item_name=Support+FS-UAE+Development"><img
-				class="aligncenter"
-				src="https://www.paypalobjects.com/en_US/i/btn/btn_donateCC_LG.gif"
-				alt="PayPal - The safer, easier way to pay online!"
-				name="submit" width="147" height="47" border="0" /></a></p>
-	<p>FS-UAE is a hobby project, and should remain that way. I won't accept
-		donations with strings attached or as some kind of payment for future
-		features. Donations will be used to recover expenses or however I see
-		fit :). Unless you ask me not to, I will add your name to the <a
-			title="Contributions" href="/contributions">list of
-			contributors</a> when you make a donation. Also, If you change your
-		mind within a reasonable amount of time, I will refund your donation.
-	</p>
-	<h2>Other Ways to Contribute</h2>
-	<p>You do not have to donate to use FS-UAE. It is already open source /
-		free software and you can do what you like with it (within the terms of
-		the license). If you want to contribute to the project, there are other
-		ways to help as well:</p>
-	<ul>
-		<li>Send bug reports when encountering issues and/or provide patches
-			with bug fixes.</li>
-		<li>Translate FS-UAE to your language.</li>
-		<li>Post a notice of appreciation on EAB or in this blog.</li>
-		<li>Help spread the word - Introduce new users to FS-UAE, via forums or
-			social media.</li>
-		<li>Help other users on the <a
-				href="http://eab.abime.net/forumdisplay.php?f=122">EAB
-				forum</a>.</li>
-		<li>And most importantly: Use FS-UAE! :)</li>
-	</ul>
-	<p>If you want to support general Amiga emulation development, also
-		consider making a donation for <a
-			href="http://www.winuae.net/">WinUAE</a> development (I have).
-		Emulation accuracy improvements in WinUAE will benefit FS-UAE as well
-		due to code sharing.</p>
-</main>
-<aside class="fs-page-comments">
-<!--<div style="clear: both"></div>-->
-<!--
-<div style="
-/*margin-top: 32px;*/
-/*
-margin-left: -32px;
-margin-right: -32px;
-padding-top: 32px;
-padding-bottom: 16px;
-padding-left: 32px;
-padding-right: 32px;
-background-color: white;
-border-top: 6px solid #2f0c47;
-*/
-">
--->
-<!--
+        <div class="donate-know">
+          <h3>Good to know</h3>
+          <ul>
+            <li>{% include icon.html name="check" %}<span>No ads, no paid promotions and no tracking — donations are the site's only income.</span></li>
+            <li>{% include icon.html name="check" %}<span>No strings attached — a donation is not payment for future features.</span></li>
+            <li>{% include icon.html name="check" %}<span>Donations cover the project's expenses.</span></li>
+            {%- if page.contributions_box %}
+            <li>{% include icon.html name="check" %}<span>You're added to the contributions list, unless you ask not to be.</span></li>
+            {%- endif %}
+            <li>{% include icon.html name="check" %}<span>Changed your mind? Donations can be refunded within a reasonable time.</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    {%- if page.contributions_box %}
+    <a class="donate-card donate-thanks" href="/contributions/">
+      <span><strong>Thank you</strong><span>Everyone who has donated is listed on the contributions page.</span></span>
+      <span class="donate-thanks__link">See contributions <span aria-hidden="true">→</span></span>
+    </a>
+    {%- endif %}
+  </div>
+
+  <div class="donate-column">
+    <section class="donate-section" aria-labelledby="donate-help">
+      <h2 id="donate-help">Other ways to help</h2>
+      <ul class="donate-help">
+        {%- for item in page.help %}
+        {%- if item.hidden %}{% continue %}{% endif %}
+        <li>
+          {%- if item.url %}
+          <a class="donate-card donate-help__item" href="{{ item.url }}">
+          {%- else %}
+          <div class="donate-card donate-help__item">
+          {%- endif %}
+            {%- include icon.html name=item.icon %}
+            <span><strong>{{ item.title }}{% if item.external %}{{ external_icon }}{% endif %}</strong><span>{{ item.text }}</span></span>
+          {%- if item.url %}
+          </a>
+          {%- else %}
+          </div>
+          {%- endif %}
+        </li>
+        {%- endfor %}
+      </ul>
+    </section>
+
+    <section class="donate-winuae" aria-labelledby="donate-winuae">
+      <h3 id="donate-winuae">Support WinUAE too</h3>
+      <p>
+        FS-UAE is built on the emulation code from WinUAE, so every accuracy improvement there makes
+        FS-UAE better as well. Consider donating to WinUAE development — I have.
+      </p>
+      <a href="https://www.winuae.net/">Visit winuae.net <span aria-hidden="true">→</span></a>
+    </section>
+  </div>
 </div>
--->
-</aside>
-

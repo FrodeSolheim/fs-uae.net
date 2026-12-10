@@ -1,4 +1,4 @@
 ---
 layout: redirect2
-redirect_to: /docs/options/
+redirect_to: /docs/3/options/
 ---

@@ -1,0 +1,418 @@
+// The Plugins page (plugins.html) and the plugins' pages (_layouts/plugin.html).
+
+.plugins-page .page-content {
+  padding-top: 40px;
+  padding-bottom: 72px;
+}
+
+.plugins {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  color: #262626;
+  font-family: Inter, system-ui, sans-serif;
+
+  h2 {
+    margin: 0 0 16px;
+    color: #262626;
+    font-size: 18px;
+    font-weight: 800;
+    line-height: 1.6;
+  }
+
+  h3 {
+    margin: 0;
+  }
+
+  p {
+    margin: 0;
+  }
+
+  a,
+  a:visited {
+    color: #602c68;
+  }
+
+  a:hover {
+    color: #3f1a45;
+  }
+
+  a:focus-visible {
+    outline: 2px solid #602c68;
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+
+  code {
+    padding: 0;
+    border: 0;
+    background: none;
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    font-size: 13px;
+  }
+
+  .icon {
+    flex: none;
+    width: 20px;
+    height: 20px;
+  }
+}
+
+.plugin-mono {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+}
+
+@mixin plugin-card {
+  border: 1px solid #d8d8d8;
+  border-radius: 2px;
+  background: #f8f8f8;
+}
+
+// Pills ----------------------------------------------------------------------------------------
+
+.plugin-pills {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+}
+
+.plugin-pill {
+  padding: 1px 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.plugin-pill--category {
+  background: #efe3f1;
+  color: #602c68;
+}
+
+.plugin-pill--both {
+  background: #e3ecf8;
+  color: #2d5590;
+}
+
+.plugin-pill--fs5 {
+  background: #fdebba;
+  color: #7a5000;
+}
+
+.plugin-pill--soon {
+  background: #602c68;
+  color: #fff;
+}
+
+.plugin-pill--platforms {
+  background: #e4e4e4;
+  color: #3a3a3a;
+}
+
+.plugin-new {
+  color: #602c68;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.plugin-alpha-badge {
+  padding: 1px 6px;
+  border-radius: 2px;
+  background: #f0c43c;
+  color: #3d2c00;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  line-height: 1.5;
+  text-transform: uppercase;
+  vertical-align: 2px;
+}
+
+// Buttons and links ------------------------------------------------------------------------------
+
+.plugins a.plugin-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  box-sizing: border-box;
+  height: 36px;
+  padding: 0 14px;
+  border: 1px solid #bebebe;
+  border-radius: 2px;
+  background: linear-gradient(#f3f3f3, #e3e3e3);
+  box-shadow: inset 0 1px 0 #fff;
+  color: #262626;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+
+  &:hover {
+    background: linear-gradient(#f8f8f8, #e8e8e8);
+    color: #262626;
+  }
+}
+
+.plugins a.plugin-button--primary {
+  height: 44px;
+  padding: 0 20px;
+  border-color: #4a2050;
+  background: #602c68;
+  box-shadow: none;
+  color: #fff;
+  font-size: 15px;
+
+  &:hover {
+    background: #3f1a45;
+    color: #fff;
+  }
+}
+
+.plugins .plugin-link {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+// The featured plugin ----------------------------------------------------------------------------
+
+.plugin-featured {
+  @include plugin-card;
+  display: flex;
+  flex-wrap: wrap;
+  overflow: hidden;
+}
+
+.plugin-featured__image {
+  flex: 1 1 420px;
+  min-width: 0;
+  height: auto;
+  min-height: 260px;
+  object-fit: cover;
+  image-rendering: pixelated; // Screenshots of games: sharp pixels when scaled.
+}
+
+// Above the text (narrow screens, where the card wraps): the whole image, as it is.
+@media (max-width: 899px) {
+  .plugin-featured__image {
+    min-height: 0;
+  }
+}
+
+.plugin-featured__content {
+  display: flex;
+  flex: 1 1 420px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  min-width: 0;
+  padding: 28px 32px 32px;
+
+  .plugins & h2 {
+    margin: 0;
+    font-size: 28px;
+    line-height: 1.25;
+  }
+
+  > p {
+    color: #3a3a3a;
+    font-size: 16px;
+    line-height: 1.55;
+  }
+
+  .plugin-link {
+    font-size: 15px;
+  }
+}
+
+.plugin-featured__meta {
+  color: #565656;
+  font-size: 14px;
+}
+
+.plugins .plugin-featured__content > p.plugin-featured__meta {
+  color: #565656;
+  font-size: 14px;
+}
+
+.plugin-featured__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+  margin-top: 4px;
+}
+
+// All plugins ------------------------------------------------------------------------------------
+
+.plugin-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
+  gap: 16px;
+}
+
+.plugin-card {
+  @include plugin-card;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 22px 24px;
+}
+
+.plugin-card__top {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+
+  h3 {
+    font-size: 18px;
+    font-weight: 800;
+    line-height: 1.3;
+  }
+
+  .plugins & h3 a,
+  .plugins & h3 a:visited {
+    color: #262626;
+    text-decoration: none;
+  }
+
+  .plugins & h3 a:hover {
+    color: #602c68;
+    text-decoration: underline;
+  }
+}
+
+.plugin-card__icon {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 4px;
+  background: #efe3f1;
+  color: #602c68;
+
+  .plugins & .icon {
+    width: 24px;
+    height: 24px;
+  }
+}
+
+.plugins .plugin-card__meta {
+  color: #565656;
+  font-size: 13px;
+}
+
+.plugins .plugin-card__summary {
+  flex: 1; // The cards' bottoms line up.
+  color: #3a3a3a;
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+.plugin-card__footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  margin-top: 4px;
+  padding-top: 12px;
+  border-top: 1px solid #e2e2e2;
+}
+
+// The "Make your own plugin" card (when there is a developer guide).
+.plugins a.plugin-card--own {
+  border: 2px dashed #bebebe;
+  background: none;
+  color: #3a3a3a;
+  font-size: 15px;
+  text-decoration: none;
+
+  .icon {
+    width: 24px;
+    height: 24px;
+    color: #602c68;
+  }
+
+  strong {
+    color: #262626;
+    font-size: 18px;
+    font-weight: 800;
+  }
+
+  &:hover {
+    border-color: #602c68;
+  }
+}
+
+// Installing -------------------------------------------------------------------------------------
+
+.plugin-install {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.plugin-panel {
+  @include plugin-card;
+  display: flex;
+  flex: 1 1 420px;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  padding: 22px 24px;
+
+  h3 {
+    font-size: 16px;
+    font-weight: 800;
+  }
+
+  p {
+    color: #3a3a3a;
+    font-size: 15px;
+    line-height: 1.55;
+  }
+
+  // Paths whole: they fit a phone's width.
+  code {
+    white-space: nowrap;
+  }
+
+  .plugin-page & h3 {
+    margin: 0;
+  }
+}
+
+// A plugin's page --------------------------------------------------------------------------------
+
+.plugin-page {
+  gap: 24px;
+
+  h3 {
+    margin: 16px 0 8px;
+    font-size: 16px;
+    font-weight: 700;
+  }
+}
+
+.plugins .plugin-page__meta {
+  color: #565656;
+  font-size: 14px;
+}
+
+.plugin-page__description {
+  max-width: 760px;
+  color: #3a3a3a;
+  font-size: 16px;
+  line-height: 1.6;
+
+  .plugins & p + p {
+    margin-top: 12px;
+  }
+}
+
+.plugin-history li {
+  margin-bottom: 6px;
+}
