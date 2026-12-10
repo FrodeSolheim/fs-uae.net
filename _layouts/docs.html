@@ -4,13 +4,19 @@ layout: default
 {%- comment -%}
   A page of the docs. Its links to /docs/<page> go to its own section (docs_version, from the
   defaults in _config.yml): the pages come from the FS-UAE repositories, where they link to
-  /docs/<page>.
+  /docs/<page>. Links to /docs/<version>/<page> stay as they are.
 {%- endcomment -%}
 {%- assign docs_content = content -%}
 {%- if page.docs_version -%}
   {%- assign docs_prefix = 'href="/docs/' | append: page.docs_version | append: '/' -%}
-  {%- assign docs_doubled = docs_prefix | append: page.docs_version | append: '/' -%}
-  {%- assign docs_content = content | replace: 'href="/docs/', docs_prefix | replace: docs_doubled, docs_prefix -%}
+  {%- assign docs_content = content | replace: 'href="/docs/', docs_prefix -%}
+  {%- comment -%} Links that already had a section (this one's, or another version's, such as a
+  FS-UAE 5 page's link to FS-UAE 3's) keep it. {%- endcomment -%}
+  {%- for docs_section in site.data.docs.versions -%}
+    {%- assign docs_doubled = docs_prefix | append: docs_section.id | append: '/' -%}
+    {%- assign docs_section_prefix = 'href="/docs/' | append: docs_section.id | append: '/' -%}
+    {%- assign docs_content = docs_content | replace: docs_doubled, docs_section_prefix -%}
+  {%- endfor -%}
 {%- endif %}
 
 <div class="docs-two-columns">

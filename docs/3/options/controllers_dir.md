@@ -3,7 +3,7 @@ layout: option
 title: controllers_dir
 tags: [docs, options, fsuae_option]
 
-default: [base_dir]/Controllers
+default: "[base_dir]/Controllers"
 example: path/to/dir
 ---
 

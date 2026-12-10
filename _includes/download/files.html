@@ -1,0 +1,30 @@
+{%- comment -%}
+  The download buttons and the file names, for each option of a choice (include.choices, else
+  page.choices): include.files, a platform's files in _data/releases.yml (stable.files.<platform>).
+  include.heading: the element of each option's heading, shown without JavaScript (h3 if not given).
+{%- endcomment -%}
+{%- assign download_files = include.files %}
+{%- assign files_choices = include.choices | default: page.choices %}
+{%- assign files_heading = include.heading | default: "h3" %}
+{%- for option in files_choices.options %}
+{%- assign variant_files = download_files[option.value] %}
+<div class="download-variant" data-variant="{{ option.value }}">
+  <{{ files_heading }} class="download-variant__heading">{{ option.name }}</{{ files_heading }}>
+  <div class="download-buttons">
+    {%- for file in variant_files %}
+    <a class="download-button" href="{{ file.url }}">
+      {%- include icon.html name="download" -%}
+      {{ file.label }}
+    </a>
+    {%- endfor %}
+  </div>
+  <p class="download-files">
+    {%- for file in variant_files -%}
+    {%- unless forloop.first %} · {% endunless -%}
+    <span class="download-file">{{ file.url | split: "/" | last }}
+    {%- if file.size %} <span class="download-size">({{ file.size | divided_by: 1000000.0 | round }} MB)</span>{% endif -%}
+    </span>
+    {%- endfor -%}
+  </p>
+</div>
+{%- endfor %}

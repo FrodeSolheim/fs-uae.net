@@ -6,6 +6,8 @@ order: 1
 category: Disk formats
 version: 5.1.3
 summary: Adds support for .ipf floppy images, the preservation format used for many original game disks.
+tagline: .ipf images
+short: Support for .ipf floppy images
 compatibility: both
 platforms: [Windows, macOS, Linux]
 icon: disk

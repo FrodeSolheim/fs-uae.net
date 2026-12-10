@@ -1,0 +1,23 @@
+{%- comment -%}
+  The side column's box for the FS-UAE 5 alpha: include.platform, the platform's key in
+  _data/releases.yml (alpha.files), and include.name, its name. With a file per variant, each link
+  is a variant of a choice (include.choices, else page.choices), or with its variant in its text
+  when the page has no such choice; without files, the link goes to the alpha's release.
+{%- endcomment -%}
+{%- assign alpha = site.data.releases.alpha %}
+{%- assign alpha_files = alpha.files[include.platform] %}
+{%- assign alpha_choices = include.choices | default: page.choices %}
+<section class="download-alpha" aria-labelledby="alpha">
+  <h2 id="alpha"><span class="download-alpha__badge">Alpha</span> FS-UAE {{ alpha.version }} for {{ include.name }}</h2>
+  <p>The new interface. Unfinished — expect rough edges.</p>
+  <p class="download-alpha__links">
+    {%- if alpha_files.size > 1 %}
+    {%- for file in alpha_files %}
+    {%- assign alpha_option = alpha_choices.options | where: "value", file.variant | first %}
+    <a href="{{ file.url }}" data-variant="{{ file.variant }}">Download the alpha<span class="download-variant-label{% unless alpha_option %} download-variant-label--always{% endunless %}"> ({{ alpha_option.name | default: file.variant }})</span> →</a>
+    {%- endfor %}
+    {%- else %}
+    <a href="{{ alpha_files.first.url | default: alpha.url }}">Download the alpha →</a>
+    {%- endif %}
+  </p>
+</section>

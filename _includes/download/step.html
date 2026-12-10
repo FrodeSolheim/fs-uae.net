@@ -1,0 +1,11 @@
+{%- comment -%}
+  A numbered step on a platform's download page: include.number, include.id (its heading's id),
+  include.title and include.body (its HTML, from a capture).
+{%- endcomment %}
+<section class="download-step" aria-labelledby="{{ include.id }}">
+  <span class="download-step__number" aria-hidden="true">{{ include.number }}</span>
+  <div class="download-step__body">
+    <h2 id="{{ include.id }}">{{ include.title }}</h2>
+    {{ include.body }}
+  </div>
+</section>

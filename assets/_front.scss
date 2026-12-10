@@ -414,7 +414,7 @@ body.front {
 
   .fp-side {
     display: flex;
-    flex: 1 1 380px;
+    flex: 1 1 $side-column-width;
     flex-direction: column;
     gap: 24px;
     min-width: 0;
@@ -451,44 +451,59 @@ body.front {
     flex-direction: column;
 
     strong {
+      display: flex;
+      align-items: center;
+      gap: 8px;
       font-size: 16px;
       font-weight: 700;
     }
 
-    span {
+    > span {
       font-size: 13px;
     }
   }
 
   .fp-dl-stable,
   .fp-dl-stable:visited {
-    background: $fp-plum;
-    color: #fff;
+    border: 1px solid;
+    @include plum-button;
 
-    .fp-dl-text span {
+    .fp-dl-text > span {
       color: $fp-plum-light;
     }
 
     &:hover {
-      background: $fp-plum-dark;
-      color: #fff;
+      @include plum-button-hover;
     }
   }
 
+  // The alpha in the alpha notice's colours, as on the download pages (assets/_download.scss).
   .fp-dl-alpha,
   .fp-dl-alpha:visited {
-    border: 1px solid #bebebe;
-    background: linear-gradient(#f3f3f3, #e3e3e3);
-    box-shadow: inset 0 1px 0 #fff;
-    color: $fp-text;
+    border: 1px solid #d9a21b;
+    background: #fff4d6;
+    color: #3d2c00;
 
-    .fp-dl-text span {
-      color: $fp-text-muted;
+    .fp-dl-text > span {
+      color: #3d2c00;
+    }
+
+    // The ALPHA tag of the download pages' alpha boxes: the news tags' pill fades into the yellow.
+    .fp-pill-alpha {
+      padding: 1px 6px;
+      border-radius: 3px;
+      background: #f0c43c;
+      color: #3d2c00;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      vertical-align: 2px;
     }
 
     &:hover {
-      background: linear-gradient(#f8f8f8, #e8e8e8);
-      color: $fp-text;
+      box-shadow: inset 0 0 0 1px #d9a21b;
+      color: #3d2c00;
     }
   }
 

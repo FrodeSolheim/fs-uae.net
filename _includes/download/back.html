@@ -1,0 +1,5 @@
+{%- comment -%}
+  The end of the side column on the download pages: back to all platforms, or to include.url with
+  the text include.text (the distributions' pages: back to Linux).
+{%- endcomment %}
+<p class="download-back"><a href="{{ include.url | default: "/download/" }}">← {{ include.text | default: "Other platforms" }}</a></p>

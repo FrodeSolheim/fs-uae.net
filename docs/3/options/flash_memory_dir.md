@@ -3,7 +3,7 @@ layout: option
 title: flash_memory_dir
 tags: [docs, options, fsuae_option]
 
-default: [base_dir]/Flash Memory
+default: "[base_dir]/Flash Memory"
 example: C:/Amiga/Flash Memory
 ---
 

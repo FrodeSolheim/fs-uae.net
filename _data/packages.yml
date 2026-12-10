@@ -1,0 +1,154 @@
+# The distributions' packages, from the package repositories on the openSUSE Build Service (OBS):
+# the project home:FrodeSolheim. The distributions' download pages (download/ubuntu.html) show the
+# commands for each supported version, made as OBS's own download page makes them
+# (software.opensuse.org; openSUSE/software-o-o, app/views/download/package.erb).
+
+obs:
+  project: home:FrodeSolheim
+  # The repositories, a folder per distribution version (such as xUbuntu_26.04).
+  repositories_url: https://download.opensuse.org/repositories/home:/FrodeSolheim/
+  # The keys' URLs, as OBS writes them (without the slash after the colon).
+  keys_url: https://download.opensuse.org/repositories/home:FrodeSolheim/
+  # OBS's download page for the package, with every distribution and version.
+  download_url: https://software.opensuse.org/download.html?project=home%3AFrodeSolheim&package=fs-uae
+
+# The packages, as the distributions' pages install them.
+packages:
+  - name: fs-uae
+    text: The emulator
+  - name: fs-uae-launcher
+    text: The launcher you start FS-UAE from
+  - name: fs-uae-arcade
+    text: Optional full-screen frontend for TVs and arcade setups
+
+# The distributions, each with its page (download/<key>.html, made by
+# _includes/download/distro.html):
+# - name, and manager: apt, dnf or zypper, for the commands.
+# - versions: a choice for _includes/download/choices.html (label, and options: value; name;
+#   repository, the repository's folder on OBS; default; dnf4, for a Fedora version without dnf5).
+#   They are the versions OBS has repositories for, with packages, newest first: keep them the same
+#   when versions are added or removed there.
+# - arch: the architectures OBS builds the packages for.
+# - warning: why the repository matters (what the distribution's own packages lack).
+# - key_note: optional, what to answer when the package manager asks about the repository's key.
+# - updater and upgrade: how the updates arrive.
+# - derivatives: optional, the distributions based on it.
+ubuntu:
+  name: Ubuntu
+  manager: apt
+  versions:
+    label: Ubuntu version
+    options:
+      - value: xUbuntu_26.10
+        name: "26.10"
+        repository: xUbuntu_26.10
+      - value: xUbuntu_26.04
+        name: 26.04 LTS
+        repository: xUbuntu_26.04
+        default: true
+      - value: xUbuntu_24.04
+        name: 24.04 LTS
+        repository: xUbuntu_24.04
+      - value: xUbuntu_22.04
+        name: 22.04 LTS
+        repository: xUbuntu_22.04
+  arch: x86-64 only
+  # Ubuntu's own archive (universe) has no FS-UAE Launcher, and FS-UAE 3.1.66 before 26.04.
+  warning: >-
+    Don’t skip this step. Ubuntu’s own archive has no FS-UAE Launcher, and before 26.04 only an
+    older FS-UAE.
+  updater: Software Updater
+  upgrade: sudo apt upgrade
+  derivatives: >-
+    Ubuntu-based systems such as Linux Mint and Pop!_OS usually work with the Ubuntu version they
+    are based on.
+
+debian:
+  name: Debian
+  manager: apt
+  # Debian_Unstable is on OBS, but without fs-uae.
+  versions:
+    label: Debian version
+    options:
+      - value: Debian_13
+        name: "13"
+        repository: Debian_13
+        default: true
+      - value: Debian_12
+        name: "12"
+        repository: Debian_12
+      - value: Debian_Testing
+        name: Testing
+        repository: Debian_Testing
+  arch: x86-64, ARM64, ARMv7 and x86 (Testing x86-64 only)
+  # Debian's own archive (contrib) has FS-UAE 3.1.66 and no FS-UAE Launcher.
+  warning: >-
+    Don’t skip this step. Debian’s own archive has no FS-UAE Launcher, and only an older FS-UAE.
+  updater: your desktop’s software updates
+  upgrade: sudo apt upgrade
+  derivatives: >-
+    Debian-based systems such as Raspberry Pi OS usually work with the Debian version they are
+    based on.
+
+fedora:
+  name: Fedora
+  manager: dnf
+  versions:
+    label: Fedora version
+    options:
+      - value: Fedora_44
+        name: "44"
+        repository: Fedora_44
+        default: true
+      - value: Fedora_43
+        name: "43"
+        repository: Fedora_43
+      - value: Fedora_42
+        name: "42"
+        repository: Fedora_42
+      - value: Fedora_41
+        name: "41"
+        repository: Fedora_41
+      - value: Fedora_40
+        name: "40"
+        repository: Fedora_40
+        dnf4: true
+      - value: Fedora_Rawhide
+        name: Rawhide
+        repository: Fedora_Rawhide
+  arch: x86-64 and ARM64 (Rawhide x86-64 only)
+  warning: >-
+    Don’t skip this step. FS-UAE Launcher and the newest FS-UAE come from this repository.
+  key_note: >-
+    The first time you install from it, dnf asks you to import the repository’s key,
+    “home:FrodeSolheim OBS Project”: answer <kbd>y</kbd>.
+  updater: your desktop’s software updates
+  upgrade: sudo dnf upgrade
+
+opensuse:
+  name: openSUSE
+  manager: zypper
+  versions:
+    label: openSUSE version
+    options:
+      - value: openSUSE_Tumbleweed
+        name: Tumbleweed
+        repository: openSUSE_Tumbleweed
+        default: true
+      - value: openSUSE_Slowroll
+        name: Slowroll
+        repository: openSUSE_Slowroll
+      - value: Leap_16.1
+        name: Leap 16.1
+        repository: "16.1"
+      - value: Leap_16.0
+        name: Leap 16.0
+        repository: "16.0"
+  arch: x86-64 (Leap 16.0 also ARM64)
+  warning: >-
+    Don’t skip this step. FS-UAE Launcher and the newest FS-UAE come from this repository.
+  key_note: >-
+    <code>zypper refresh</code> asks whether to trust the repository’s key, “home:FrodeSolheim OBS
+    Project”: answer <kbd>a</kbd> to trust it always.
+  updater: your desktop’s software updates
+  upgrade: sudo zypper update

@@ -3,15 +3,32 @@
 
   - With page.intro (or page.summary, as the plugins' pages have) or page.header_slot: the bar, and below it the page's title (its h1, so the page's content has
     none) and the intro, and page.header_slot if set: an include in _includes/page-header/, such
-    as the Download pages' platform tabs or the docs' search.
+    as the docs' search.
   - Without: only the bar, and the page has its own h1 (docs pages, posts, the scraped pages). Docs
     pages have a search field in the bar.
+  - page.breadcrumb (with an intro): the pages above this one, a title and url each, shown above the
+    title. The trail ends with page.breadcrumb_title (else the title) as plain text.
+  - In the intro, {stable_version} is the stable version (_data/releases.yml), since front matter has
+    no Liquid. Code (`...`) in the intro is in JetBrains Mono, bold and white.
 {%- endcomment -%}
 {%- assign header_intro = page.intro | default: page.summary -%}
+{%- if header_intro -%}
+{%- assign header_intro = header_intro | replace: "{stable_version}", site.data.releases.stable.version -%}
+{%- endif -%}
 {%- if header_intro or page.header_slot %}
 <div class="page-header{% if page.header_slot %} page-header--{{ page.header_slot }}{% endif %}">
   {%- include site-bar.html %}
   <section class="page-header__container page-header__intro">
+    {%- if page.breadcrumb %}
+    <nav class="page-header__breadcrumb" aria-label="Breadcrumb">
+      <ol>
+        {%- for crumb in page.breadcrumb %}
+        <li><a href="{{ crumb.url }}">{{ crumb.title }}</a><span class="page-header__breadcrumb-sep" aria-hidden="true">›</span></li>
+        {%- endfor %}
+        <li aria-current="page">{{ page.breadcrumb_title | default: page.title }}</li>
+      </ol>
+    </nav>
+    {%- endif %}
     <h1>{{ page.title }}</h1>
     {%- if header_intro %}
     <p>{{ header_intro | markdownify | remove: "<p>" | remove: "</p>" | strip }}</p>

@@ -1,11 +1,116 @@
-# The versions that the front page offers. Update them here when a version is released.
+# The versions that the front page and the download pages offer. Update them here when a version is
+# released.
 
 # The stable version, which the download pages (/download/) have.
 stable:
   version: 3.2.35
   url: /download/
+  released: 2025-09-07
+  # Its news post, and the Download page's "More" links. GitHub shows each release file's SHA-256
+  # digest on the release's page.
+  notes: /2025/09/07/fs-uae-3-2-35-released/
+  releases_url: https://github.com/FrodeSolheim/fs-uae/releases
+  source_url: https://github.com/FrodeSolheim/fs-uae-3
+  checksums_url: https://github.com/FrodeSolheim/fs-uae/releases/tag/v3.2.35
+  # Its files, for the platforms' pages made from _includes/download/ (/download/windows/ and
+  # /download/macos/). A platform has a list of files for each choice in step 1 of its page (the
+  # values of choices.options in the page's front matter); each file's label is its button. The file
+  # name is the end of the URL; size is in bytes, shown in MB.
+  files:
+    windows:
+      # Installs FS-UAE and FS-UAE Launcher together.
+      installer:
+        - label: Download installer
+          url: https://github.com/FrodeSolheim/fs-uae/releases/download/v3.2.35/FS-UAE_3.2.35_Windows_x86-64.exe
+          size: 81009856
+      # The portable version: two ZIP files, extracted side by side.
+      portable:
+        - label: FS-UAE Launcher
+          url: https://github.com/FrodeSolheim/fs-uae-launcher/releases/download/v3.2.35/FS-UAE-Launcher_3.2.35_Windows_x86-64.zip
+          size: 56193593
+        - label: FS-UAE
+          url: https://github.com/FrodeSolheim/fs-uae/releases/download/v3.2.35/FS-UAE_3.2.35_Windows_x86-64.zip
+          size: 49123213
+    macos:
+      # Apple silicon.
+      ARM64:
+        - label: FS-UAE Launcher
+          url: https://github.com/FrodeSolheim/fs-uae-launcher/releases/download/v3.2.35/FS-UAE-Launcher_3.2.35_macOS_ARM64.dmg
+          size: 47370480
+        - label: FS-UAE
+          url: https://github.com/FrodeSolheim/fs-uae/releases/download/v3.2.35/FS-UAE_3.2.35_macOS_ARM64.dmg
+          size: 7721877
+      # Intel.
+      x86-64:
+        - label: FS-UAE Launcher
+          url: https://github.com/FrodeSolheim/fs-uae-launcher/releases/download/v3.2.35/FS-UAE-Launcher_3.2.35_macOS_x86-64.dmg
+          size: 49983114
+        - label: FS-UAE
+          url: https://github.com/FrodeSolheim/fs-uae/releases/download/v3.2.35/FS-UAE_3.2.35_macOS_x86-64.dmg
+          size: 8735340
+      # FS-UAE Launcher for macOS 10.13 to 11 (Intel), built with older Python and PyQt5 packages.
+      older_launcher:
+        url: https://github.com/FrodeSolheim/fs-uae-launcher/releases/download/v3.2.35/FS-UAE-Launcher_3.2.35_macOS-10.13_x86-64.dmg
+        size: 40565015
+
+    linux:
+      x86-64:
+        - label: FS-UAE Launcher
+          url: https://github.com/FrodeSolheim/fs-uae-launcher/releases/download/v3.2.35/FS-UAE-Launcher_3.2.35_Linux_x86-64.tar.xz
+          size: 60394908
+        - label: FS-UAE
+          url: https://github.com/FrodeSolheim/fs-uae/releases/download/v3.2.35/FS-UAE_3.2.35_Linux_x86-64.tar.xz
+          size: 7108828
+      ARM64:
+        - label: FS-UAE Launcher
+          url: https://github.com/FrodeSolheim/fs-uae-launcher/releases/download/v3.2.35/FS-UAE-Launcher_3.2.35_Linux_ARM64.tar.xz
+          size: 55758680
+        - label: FS-UAE
+          url: https://github.com/FrodeSolheim/fs-uae/releases/download/v3.2.35/FS-UAE_3.2.35_Linux_ARM64.tar.xz
+          size: 6351224
+      # Notes for this release, shown in step 3 ("Install") for an option (HTML). Remove them when a
+      # release no longer needs them.
+      notes:
+        # FS-UAE Launcher 3.2.35 doesn't recognise ARM64 when it looks for the emulator: it looks in
+        # FS-UAE/Linux/Unknown (fixed in fs-uae-launcher ffcc46e7, not yet released).
+        ARM64: >-
+          On ARM64, this version of FS-UAE Launcher doesn’t find the emulator by itself: in the
+          <code>FS-UAE/Linux</code> folder, run <code>ln -s ARM64 Unknown</code>.
 
 # The FS-UAE 5 alpha, from its GitHub release.
 alpha:
   version: 5.0.8
   url: https://github.com/FrodeSolheim/fs-uae/releases/tag/v5.0.8
+  notes: /2026/12/10/fs-uae-5-0-8-alpha-released/
+  # The Download page's buttons: a file below (platform and variant), or a url where one file
+  # does not fit (macOS: two, by type of Mac, which the macOS page picks). platform: the visitor's
+  # platform (assets/download-main.js) the button is filled for.
+  buttons:
+    - name: Windows
+      platform: windows
+      files: windows
+    - name: macOS
+      platform: macos
+      url: /download/macos/#alpha
+    - name: Linux
+      platform: linux
+      files: linux
+      variant: x86-64
+    # The aarch64 build, for 64-bit Raspberry Pi OS.
+    - name: Raspberry Pi
+      files: linux
+      variant: ARM64
+  # Its files for the platforms' pages: one, or one per choice (variant) on the page.
+  files:
+    windows:
+      - url: https://github.com/FrodeSolheim/fs-uae/releases/download/v5.0.8/FS-UAE_5.0.8_x86_64-w64-mingw32.zip
+    macos:
+      - variant: ARM64
+        url: https://github.com/FrodeSolheim/fs-uae/releases/download/v5.0.8/FS-UAE_5.0.8_arm64-apple-darwin.dmg
+      - variant: x86-64
+        url: https://github.com/FrodeSolheim/fs-uae/releases/download/v5.0.8/FS-UAE_5.0.8_x86_64-apple-darwin.dmg
+    linux:
+      - variant: x86-64
+        url: https://github.com/FrodeSolheim/fs-uae/releases/download/v5.0.8/FS-UAE_5.0.8_x86_64-linux-gnu.tar.xz
+      - variant: ARM64
+        url: https://github.com/FrodeSolheim/fs-uae/releases/download/v5.0.8/FS-UAE_5.0.8_aarch64-linux-gnu.tar.xz

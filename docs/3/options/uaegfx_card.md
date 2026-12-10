@@ -3,7 +3,7 @@ layout: option
 title: uaegfx_card
 tags: [docs, options, fsuae_option]
 
-description: Deprecated: uaegfx_card
+description: "Deprecated: uaegfx_card"
 default: 0
 example: 1
 since: 1.3.28

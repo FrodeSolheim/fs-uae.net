@@ -1,80 +1,82 @@
 ---
 layout: download
-title: Download
+title: FS-UAE for macOS
 permalink: /download/macos/
+body_class: download-page
+intro: Version `{stable_version}` for Apple silicon and Intel Macs.
+# Step 1 (_includes/download/choices.html). The values are the variants' keys in _data/releases.yml
+# and the plugins' arch; detect picks the visitor's Mac where the script can tell (Apple silicon
+# otherwise, the most common).
+choices:
+  label: Your Mac
+  detect: mac-cpu
+  options:
+    - value: ARM64
+      name: Apple silicon
+      text: M1, M2, M3, M4 and newer
+      detect: arm
+    - value: x86-64
+      name: Intel
+      text: Macs with an Intel processor
+      detect: x86
 ---
+{%- comment -%}
+  FS-UAE for macOS: four steps, whose downloads (and the plugins and the alpha in the side column)
+  follow the choice in step 1 between Apple silicon and Intel (assets/download.js). The parts are
+  in _includes/download/, as on the Windows page, and the files in _data/releases.yml
+  (stable.files.macos). The apps are signed and notarised, so they open without a warning.
+{%- endcomment -%}
+{%- assign macos_files = site.data.releases.stable.files.macos -%}
+<div class="download-platform" data-download>
+  <div class="download-platform__steps">
+    {%- capture step_body %}
+    <p>
+      Not sure? Open the Apple menu › About This Mac. “Chip: Apple M…” means Apple silicon;
+      “Processor: Intel” means Intel.
+    </p>
+    {% include download/choices.html %}
+    {%- endcapture %}
+    {%- include download/step.html number=1 id="step-choose" title="Which Mac do you have?" body=step_body %}
 
-<h2>macOS</h2>
-<p>
-  Download the <samp class="fileext">.dmg</samp> images for both FS-UAE Launcher and FS-UAE, and copy the apps within to
-  <samp class="dirname">/Applications</samp>
-  or wherever you like.
-  <strong> You must keep these two apps stored alongside each other. </strong>
-</p>
-<p>
-  You also need to choose the correct version for your machine; ARM64 for Apple silicon, and x86-64 for Intel. The ARM64 version will run faster on Apple silicon,
-  <b>but does not support JIT compilation</b>. You should be able to run the x86-64 on M1 Macs (with JIT) though of course performance will be affected somewhat by emulating both 68K and x86-64 on ARM64 hardware.
-</p>
+    {%- capture step_body %}
+    <p>FS-UAE comes as two apps: the emulator and the launcher you start it from. You need both.</p>
+    {% include download/files.html files=macos_files %}
+    {%- endcapture %}
+    {%- include download/step.html number=2 id="step-download" title="Download both apps" body=step_body %}
 
-<div class="fs-file-downloads">
-  <div class="fs-file-downloads-arch">x86-64</div>
-  <div class="fs-file-download">
-    <a class="fs-filename" href="https://github.com/FrodeSolheim/fs-uae/releases/download/v3.2.35/FS-UAE_3.2.35_macOS_x86-64.dmg">FS-UAE_3.2.35_macOS_x86-64.dmg</a>
+    {%- capture step_body %}
+    <p>
+      Open each .dmg and drag the app to your Applications folder. Keep FS-UAE and FS-UAE Launcher
+      in the same folder — the launcher looks for the emulator next to itself.
+    </p>
+    {%- endcapture %}
+    {%- include download/step.html number=3 id="step-install" title="Install" body=step_body %}
+
+    {%- capture step_body %}
+    <p>Start <strong>FS-UAE Launcher</strong>. Then add your Kickstart ROMs and a game or disk image.</p>
+    {% include download/start-links.html %}
+    {%- endcapture %}
+    {%- include download/step.html number=4 id="step-start" title="Start FS-UAE" body=step_body %}
   </div>
-  <div class="fs-file-download">
-    <a class="fs-filename" href="https://github.com/FrodeSolheim/fs-uae-launcher/releases/download/v3.2.35/FS-UAE-Launcher_3.2.35_macOS_x86-64.dmg">FS-UAE-Launcher_3.2.35_macOS_x86-64.dmg</a>
-  </div>
-</div>
 
-<!-- Empty paragraph here for spacing-->
-<p></p>
-
-<div class="fs-file-downloads">
-  <div class="fs-file-downloads-arch">ARM64</div>
-  <div class="fs-file-download">
-    <a class="fs-filename" href="https://github.com/FrodeSolheim/fs-uae/releases/download/v3.2.35/FS-UAE_3.2.35_macOS_ARM64.dmg">FS-UAE_3.2.35_macOS_ARM64.dmg</a>
-  </div>
-  <div class="fs-file-download">
-    <a class="fs-filename" href="https://github.com/FrodeSolheim/fs-uae-launcher/releases/download/v3.2.35/FS-UAE-Launcher_3.2.35_macOS_ARM64.dmg">FS-UAE-Launcher_3.2.35_macOS_ARM64.dmg</a>
-  </div>
-</div>
-
-<p>FS-UAE requires <b>macOS 10.13</b> or higher. The FS-UAE Launcher packages require <b>macOS 12</b> or higher, but I have a separate download for <a href="https://github.com/FrodeSolheim/fs-uae-launcher/releases/download/v3.2.35/FS-UAE-Launcher_3.2.35_macOS-10.13_x86-64.dmg">macOS-10.13_x86-64</a> built with older Python/PyQt5 packages.</p>
-
-<p></p>
-<h2>Plugins</h2>
-
-{%- include plugins-description-paragraph.html -%}
-
-<div class="fs-file-downloads">
-  <div class="fs-file-downloads-arch">x86-64</div>
-  <div class="fs-file-download">
-    <a class="fs-filename" href="/files/CAPSImg/Stable/5.1.3/CAPSImg_5.1.3_macOS_x86-64.tar.xz">CAPSImg_5.1.3_macOS_x86-64.tar.xz</a>
-    <!--<span class="fs-file-download-size">(0.1 MB)
-    </span>-->
-  </div>
-  <div class="fs-file-download">
-    <a class="fs-filename" href="/files/QEMU-UAE/Stable/3.8.9/QEMU-UAE_3.8.9_macOS_x86-64.tar.xz">QEMU-UAE_3.8.9_macOS_x86-64.tar.xz</a>
-    <!--<span class="fs-file-download-size">(3.9 MB)
-    </span>-->
-  </div>
-</div>
-
-<!-- Empty paragraph here for spacing-->
-<p></p>
-
-<div class="fs-file-downloads">
-  <div class="fs-file-downloads-arch">ARM64</div>
-  <div class="fs-file-download">
-    <a class="fs-filename" href="/files/CAPSImg/Stable/5.1.3/CAPSImg_5.1.3_macOS_ARM64.tar.xz">CAPSImg_5.1.3_macOS_ARM64.tar.xz</a>
-    <!--<span class="fs-file-download-size">(0.1 MB)
-    </span>-->
-  </div>
-  <div class="fs-file-download">
-    <a class="fs-filename" href="/files/QEMU-UAE/Stable/3.8.9/QEMU-UAE_3.8.9_macOS_ARM64.tar.xz">QEMU-UAE_3.8.9_macOS_ARM64.tar.xz</a>
-    <!--<span class="fs-file-download-size">(1.8 MB)
-    </span>-->
+  <div class="download-platform__side">
+    <section class="download-card download-card--side" aria-labelledby="requirements">
+      <h2 id="requirements">Requirements</h2>
+      <p><strong>FS-UAE:</strong> macOS 10.13 or later</p>
+      <p>
+        <strong>Launcher:</strong> macOS 12 or later
+        {%- comment %} The older launcher is for Intel only (x86-64). {% endcomment -%}
+        <span data-variant="x86-64"> — for macOS 10.13–11 on Intel, use the
+        <a href="{{ macos_files.older_launcher.url }}">older launcher</a></span>
+      </p>
+      <p class="download-muted">
+        The Apple silicon build is faster but has no JIT compiler. The Intel build runs on Apple
+        silicon with JIT, but more slowly.
+      </p>
+    </section>
+    {%- include download/plugins.html platform="macOS" %}
+    {%- include download/alpha.html platform="macos" name="macOS" %}
+    {%- include download/back.html %}
   </div>
 </div>
-
-{%- include plugins-install-paragraph.html -%}
+<script src="{{ "/assets/download.js" | relative_url }}" defer></script>

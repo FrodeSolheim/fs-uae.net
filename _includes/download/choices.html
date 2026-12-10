@@ -1,0 +1,36 @@
+{%- comment -%}
+  A choice on a platform's download page, include.choices (page.choices if not given: step 1's): a
+  radiogroup, which assets/download.js shows and makes work, and without JavaScript a list of the
+  options, as the page then shows every option's variant. A page can have more than one (the Linux
+  page's architecture, in step 2); their values must differ.
+
+  A choice has: label (the radiogroup's), detect (optional: how the script picks the option for the
+  visitor, "mac-cpu" or "linux-cpu"), and options: value (the variant's, as in _data/releases.yml), name, text,
+  recommended (optional), detect (optional: what detection finds for it, "arm" or "x86") and
+  default (optional: true for the option chosen by default, else the first one). Options without
+  text are compact buttons (the Ubuntu page's versions), and have no list without JavaScript, since
+  the page then shows every option's variant under its name.
+{%- endcomment -%}
+{%- assign choices = include.choices | default: page.choices %}
+{%- assign choices_default = choices.options | where: "default", true | first %}
+{%- assign choices_default = choices_default.value | default: choices.options.first.value %}
+{%- assign choices_compact = true %}
+{%- for option in choices.options %}{% if option.text %}{% assign choices_compact = false %}{% endif %}{% endfor %}
+<div class="download-choices{% if choices_compact %} download-choices--compact{% endif %}" role="radiogroup" aria-label="{{ choices.label }}" hidden data-choices{% if choices.detect %} data-detect="{{ choices.detect }}"{% endif %}>
+  {%- for option in choices.options %}
+  <button type="button" class="download-choice" role="radio" aria-checked="{% if option.value == choices_default %}true{% else %}false{% endif %}"{% unless option.value == choices_default %} tabindex="-1"{% endunless %} data-choice="{{ option.value }}"{% if option.detect %} data-detect="{{ option.detect }}"{% endif %}>
+    <span class="download-choice__name">{{ option.name }}{% if option.recommended %} <span class="download-pill">Recommended</span>{% endif %}</span>
+    {%- if option.text %}
+    <span class="download-choice__text">{{ option.text }}</span>
+    {%- endif %}
+  </button>
+  {%- endfor %}
+</div>
+{%- unless choices_compact %}
+<dl class="download-options" data-choices-fallback>
+  {%- for option in choices.options %}
+  <dt>{{ option.name }}{% if option.recommended %} <span class="download-pill">Recommended</span>{% endif %}</dt>
+  <dd>{{ option.text }}</dd>
+  {%- endfor %}
+</dl>
+{%- endunless %}

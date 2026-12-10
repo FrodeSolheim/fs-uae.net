@@ -1,0 +1,16 @@
+// The plum (primary) buttons' surface, on every page: lighter at the top, like the grey buttons'
+// gradient (#f3f3f3 to #e3e3e3), with a highlight line at the top and a darker border, so that they
+// look like buttons. The pages' rules give the size, the text and the border's width.
+
+@mixin plum-button {
+  border-color: #3a1640;
+  background: linear-gradient(#7a4284, #56255e);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  color: #fff;
+}
+
+// Lighter on hover, as the grey buttons.
+@mixin plum-button-hover {
+  background: linear-gradient(#854c8f, #5e2967);
+  color: #fff;
+}

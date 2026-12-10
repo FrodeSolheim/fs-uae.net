@@ -1,0 +1,1021 @@
+// The Download page (download.html, .download-main), and the platforms' and the distributions'
+// download pages (download/windows.html, macos.html, linux.html, ubuntu.html and the other
+// distributions', made from _includes/download/, .download-platform): the steps, and the side
+// column.
+
+.download-page .page-content {
+  padding-top: 40px;
+  padding-bottom: 72px;
+}
+
+$download-purple: #602c68;
+$download-mono: "JetBrains Mono", ui-monospace, monospace;
+
+@mixin download-card {
+  border: 1px solid #d8d8d8;
+  border-radius: 2px;
+  background: #f8f8f8;
+}
+
+.download-platform {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 32px 48px;
+}
+
+.download-platform,
+.download-main {
+  color: #262626;
+  font-family: Inter, system-ui, sans-serif;
+  font-size: 15px;
+  line-height: 1.55;
+
+  h2,
+  h3,
+  p,
+  ul,
+  dl,
+  dd {
+    margin: 0;
+  }
+
+  a,
+  a:visited {
+    color: $download-purple;
+  }
+
+  a:hover {
+    color: #3f1a45;
+  }
+
+  a:focus-visible,
+  button:focus-visible {
+    outline: 2px solid $download-purple;
+    outline-offset: 2px;
+  }
+
+  code {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: #262626;
+    font-family: $download-mono;
+    font-size: 13px;
+  }
+
+  .icon {
+    flex: none;
+    width: 18px;
+    height: 18px;
+  }
+}
+
+.download-platform__steps {
+  display: flex;
+  flex: 999 1 640px;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+.download-platform__side {
+  display: flex;
+  flex: 1 1 $side-column-width;
+  flex-direction: column;
+  gap: 24px;
+  min-width: 0;
+}
+
+// The steps -----------------------------------------------------------------------------------------
+
+.download-step {
+  @include download-card;
+  display: flex;
+  gap: 20px;
+  padding: 24px 28px;
+}
+
+.download-step__number {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: $download-purple;
+  color: #fff;
+  font-weight: 800;
+}
+
+.download-step__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+  color: #3a3a3a;
+
+  h2 {
+    color: #262626;
+    font-size: 20px;
+    font-weight: 800;
+    line-height: 1.4;
+  }
+}
+
+// A step's part for one option of step 1, such as the installer or the portable version. Without
+// the script every option's is shown, under its heading; with it, only the chosen one's, without.
+.download-variant {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.download-variant__heading {
+  color: #262626;
+  font-size: 15px;
+  font-weight: 800;
+}
+
+// Anything that is one option's (data-variant): with the script, only the chosen option's shows.
+[data-variant][hidden] {
+  display: none !important;
+}
+
+.download-platform--js .download-variant__heading,
+.download-platform--js .download-variant-label:not(.download-variant-label--always),
+.download-platform--js .download-fallback,
+.download-platform--js [data-choices-fallback] {
+  display: none;
+}
+
+// Commands and paths in the steps' text, and keys to press.
+.download-step__body p code,
+.download-step__body p kbd {
+  padding: 1px 5px;
+  border-radius: 3px;
+  background: #e9e2eb;
+  font-family: $download-mono;
+  font-size: 14px;
+}
+
+// Step 1: the choice.
+.download-choices {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+
+  &[hidden] {
+    display: none;
+  }
+}
+
+.download-choice {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  padding: 16px 18px;
+  border: 1px solid #bebebe;
+  border-radius: 2px;
+  background: linear-gradient(#f3f3f3, #e3e3e3);
+  box-shadow: inset 0 1px 0 #fff;
+  color: #262626;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+
+  &:hover {
+    border-color: #8f8f8f;
+  }
+
+  &[aria-checked="true"] {
+    border-color: $download-purple;
+    background: #fff;
+    box-shadow: inset 0 0 0 1px $download-purple;
+  }
+}
+
+.download-choice__name {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 17px;
+  font-weight: 800;
+  line-height: 1.4;
+}
+
+.download-choice__text {
+  color: #565656;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.download-pill {
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: #efe3f1;
+  color: $download-purple;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+// Compact choices (options without text, such as the Ubuntu versions): a row of buttons.
+.download-choices--compact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+
+  .download-choice {
+    flex-direction: row;
+    align-items: center;
+    box-sizing: border-box;
+    height: 36px;
+    padding: 0 14px;
+  }
+
+  .download-choice__name {
+    font-size: 14px;
+  }
+}
+
+// The choice without the script: a list.
+.download-options {
+  dt {
+    color: #262626;
+    font-weight: 800;
+  }
+
+  dd {
+    margin-bottom: 8px;
+    color: #565656;
+  }
+}
+
+// Step 2: the downloads.
+.download-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+:is(.download-platform, .download-main) a.download-button,
+:is(.download-platform, .download-main) a.download-button:visited {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  box-sizing: border-box;
+  height: 44px;
+  padding: 0 18px;
+  border: 1px solid;
+  border-radius: 2px;
+  @include plum-button;
+  font-size: 15px;
+  font-weight: 700;
+  text-decoration: none;
+
+  &:hover {
+    @include plum-button-hover;
+    text-decoration: none;
+  }
+}
+
+.download-files {
+  color: #565656;
+  font-family: $download-mono;
+  font-size: 12px;
+  word-break: break-all;
+}
+
+// A block of commands with a copy button (_includes/download/code.html).
+.download-code {
+  position: relative;
+  border-radius: 2px;
+  background: #2a1f2d;
+
+  pre {
+    margin: 0;
+    padding: 16px 110px 16px 18px;
+    overflow-x: auto;
+    border: 0;
+    border-radius: 2px;
+    background: none;
+    color: #f3e6f4;
+    font-family: $download-mono;
+    font-size: 14px;
+    line-height: 1.7;
+    white-space: pre;
+  }
+
+  pre code {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font-size: inherit;
+    white-space: inherit;
+  }
+}
+
+.download-platform .download-code__copy {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  box-sizing: border-box;
+  height: 30px;
+  padding: 0 10px;
+  // Solid colours (white at 25% and 12% on the block's colour), and the block's colour around it:
+  // long lines scroll under the button, and must not show through it.
+  border: 1px solid #5f5762;
+  border-radius: 2px;
+  background: #403541;
+  box-shadow: 0 0 0 6px #2a1f2d;
+  color: #fff;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+
+  &[hidden] {
+    display: none;
+  }
+
+  &:hover {
+    background: #4f4550;
+  }
+
+  &:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 2px;
+  }
+
+  .icon {
+    width: 14px;
+    height: 14px;
+  }
+}
+
+// A warning in a step (the Ubuntu page's: don't skip the repository).
+.download-warning {
+  display: flex;
+  gap: 10px;
+  padding: 12px 14px;
+  border: 1px solid #d9a21b;
+  border-radius: 2px;
+  background: #fff4d6;
+  color: #3d2c00;
+  font-size: 14px;
+
+  .icon {
+    width: 18px;
+    height: 18px;
+    margin-top: 2px;
+    color: #8a5a00;
+  }
+}
+
+// The packages a distribution page installs, and what each is.
+.download-packages {
+  width: 100%;
+  margin: 0;
+  border: 1px solid #d8d8d8;
+  border-collapse: separate;
+  border-spacing: 0;
+  border-radius: 2px;
+  background: #fff;
+  font-size: 14px;
+
+  th,
+  td {
+    padding: 9px 14px;
+    border: 0;
+    border-top: 1px solid #e2e2e2;
+    background: none;
+    text-align: left;
+    vertical-align: top;
+  }
+
+  tr:first-child th,
+  tr:first-child td {
+    border-top: 0;
+  }
+
+  th {
+    width: 150px;
+    color: #262626;
+    font-family: $download-mono;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  td {
+    color: #3a3a3a;
+  }
+}
+
+// On phones, each package's name above what it is.
+@media (max-width: 599px) {
+  .download-packages {
+    th,
+    td {
+      display: block;
+      width: auto;
+    }
+
+    td {
+      padding-top: 0;
+      border-top: 0;
+    }
+  }
+}
+
+// A link at the end of a step or a side column's card.
+.download-more {
+  font-size: 15px;
+  font-weight: 700;
+}
+
+// Step 2 on Linux: the distributions' pages, with their package repositories.
+.download-distros {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 12px;
+  padding: 0;
+  list-style: none;
+
+  li {
+    margin: 0;
+  }
+}
+
+.download-platform a.download-distro,
+.download-platform a.download-distro:visited {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  height: 100%;
+  box-sizing: border-box;
+  padding: 14px 16px;
+  border: 1px solid #d8d8d8;
+  border-radius: 2px;
+  background: #fff;
+  color: #262626;
+  line-height: 1.4;
+  text-decoration: none;
+
+  &:hover {
+    border-color: $download-purple;
+    text-decoration: none;
+  }
+}
+
+.download-distro__name {
+  font-weight: 800;
+}
+
+.download-distro__more {
+  color: $download-purple;
+  font-size: 13px;
+  font-weight: 700;
+  // So that "Setup instructions →" fits on one line in four cards at full width (by half a pixel).
+  letter-spacing: -0.01em;
+}
+
+// Step 4: the links to the docs.
+.download-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  padding: 0;
+  list-style: none;
+
+  li {
+    margin: 0;
+  }
+
+  a {
+    font-weight: 700;
+  }
+}
+
+// The side column -------------------------------------------------------------------------------
+
+.download-card--side,
+.download-alpha {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 20px 22px;
+}
+
+.download-card--side {
+  @include download-card;
+
+  h2 {
+    font-size: 18px;
+    font-weight: 800;
+    line-height: 1.4;
+  }
+}
+
+.download-muted {
+  color: #565656;
+}
+
+.download-small {
+  font-size: 14px;
+
+  code {
+    white-space: nowrap;
+  }
+}
+
+.download-plugins {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 0;
+  list-style: none;
+
+  li {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin: 0;
+  }
+
+  a {
+    font-weight: 700;
+  }
+}
+
+.download-alpha {
+  border: 1px solid #d9a21b;
+  border-radius: 2px;
+  background: #fff4d6;
+  color: #3d2c00;
+
+  h2 {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    color: #3d2c00;
+    font-size: 17px;
+    font-weight: 800;
+    line-height: 1.4;
+  }
+
+  a,
+  a:visited,
+  a:hover {
+    color: #3d2c00;
+    font-weight: 700;
+  }
+
+  a:focus-visible {
+    outline-color: #3d2c00;
+  }
+}
+
+.download-alpha__links {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.download-alpha__badge {
+  padding: 1px 6px;
+  border-radius: 3px;
+  background: #f0c43c;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+.download-back a {
+  font-size: 15px;
+  font-weight: 700;
+}
+
+// The Download page (download.html) -------------------------------------------------------------
+
+.download-main {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+
+  h2 {
+    color: #262626;
+    font-size: 18px;
+    font-weight: 800;
+    line-height: 1.6;
+  }
+}
+
+// The secondary buttons: the gradient ones, as the Plugins page's.
+:is(.download-platform, .download-main) a.download-button--secondary,
+:is(.download-platform, .download-main) a.download-button--secondary:visited {
+  height: 36px;
+  padding: 0 14px;
+  border-color: #bebebe;
+  background: linear-gradient(#f3f3f3, #e3e3e3);
+  box-shadow: inset 0 1px 0 #fff;
+  color: #262626;
+  font-size: 14px;
+
+  &:hover {
+    background: linear-gradient(#f8f8f8, #e8e8e8);
+    color: #262626;
+  }
+
+  .icon {
+    width: 16px;
+    height: 16px;
+  }
+}
+
+.download-main a.download-button--large,
+.download-main a.download-button--large:visited {
+  height: 52px;
+  padding: 0 22px;
+  font-size: 17px;
+}
+
+// The recommended download: neutral without the script or on a platform it doesn't know.
+.download-hero {
+  @include download-card;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 24px 32px;
+  padding: 32px 36px;
+  border-top: 4px solid $download-purple;
+}
+
+.download-hero__icon {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 88px;
+  height: 88px;
+  border-radius: 50%;
+  background: #efe3f1;
+  color: $download-purple;
+
+  span {
+    display: flex;
+  }
+
+  span[hidden] {
+    display: none;
+  }
+
+  .icon {
+    width: 44px;
+    height: 44px;
+    stroke-width: 1.75;
+  }
+}
+
+.download-hero__body {
+  display: flex;
+  flex: 1 1 480px;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 20px 32px;
+  min-width: 0;
+
+  &[hidden] {
+    display: none;
+  }
+}
+
+.download-hero__text {
+  display: flex;
+  flex: 1 1 380px;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+
+  .download-main & h2 {
+    font-size: 28px;
+    line-height: 1.25;
+  }
+}
+
+.download-hero__eyebrow {
+  color: $download-purple;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.download-hero__description {
+  color: #3a3a3a;
+  font-size: 16px;
+}
+
+.download-hero__meta {
+  color: #565656;
+  font-size: 14px;
+}
+
+.download-hero__action {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  color: #565656;
+  font-size: 14px;
+
+  a:not(.download-button) {
+    font-weight: 700;
+  }
+}
+
+// Every platform, a card each.
+.download-section {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.download-platforms {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 16px;
+}
+
+.download-platform-card {
+  @include download-card;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 22px 24px 24px;
+  border-top: 3px solid #d8d8d8;
+
+  h3 {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    color: #262626;
+    font-size: 20px;
+    font-weight: 800;
+    line-height: 1.4;
+
+    .icon {
+      width: 24px;
+      height: 24px;
+      color: $download-purple;
+    }
+  }
+
+  > p {
+    color: #3a3a3a;
+  }
+
+  .download-pill[hidden] {
+    display: none;
+  }
+}
+
+.download-platform-card--yours {
+  border-top-color: $download-purple;
+}
+
+// Its button at the bottom, also when the cards' texts differ in length.
+.download-platform-card__action {
+  margin-top: auto !important;
+  padding-top: 4px;
+}
+
+.download-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 0;
+  list-style: none;
+
+  li {
+    margin: 0;
+  }
+
+  a,
+  a:visited {
+    display: inline-block;
+    padding: 3px 12px;
+    border: 1px solid #d8d8d8;
+    border-radius: 999px;
+    background: #fff;
+    color: #262626;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  a:hover {
+    border-color: $download-purple;
+    color: $download-purple;
+    text-decoration: none;
+  }
+}
+
+// The alpha and the plugins, side by side.
+.download-extras {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 16px;
+}
+
+.download-alpha--main {
+  flex: 3 1 520px;
+  gap: 14px;
+  min-width: 0;
+  padding: 24px 28px;
+
+  .download-main & h2 {
+    font-size: 18px;
+  }
+}
+
+.download-alpha__buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 0;
+  list-style: none;
+
+  li {
+    margin: 0;
+  }
+}
+
+.download-main a.download-alpha__button,
+.download-main a.download-alpha__button:visited {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  box-sizing: border-box;
+  height: 40px;
+  padding: 0 16px;
+  border: 1px solid #3d2c00;
+  border-radius: 2px;
+  background: transparent;
+  color: #3d2c00;
+  font-size: 15px;
+  font-weight: 700;
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+  }
+
+  .icon {
+    width: 16px;
+    height: 16px;
+  }
+}
+
+.download-main a.download-alpha__button--yours,
+.download-main a.download-alpha__button--yours:visited {
+  background: #3d2c00;
+  color: #fff4d6;
+
+  &:hover {
+    color: #fff4d6;
+  }
+}
+
+.download-plugins-card {
+  @include download-card;
+  display: flex;
+  flex: 2 1 340px;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+  padding: 24px 28px;
+}
+
+.download-plugin-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 0;
+  list-style: none;
+
+  li {
+    margin: 0;
+  }
+
+  a,
+  a:visited {
+    display: flex;
+    flex-direction: column;
+    padding: 8px 0;
+    color: #262626;
+    text-decoration: none;
+  }
+
+  a:hover .download-plugin-list__name {
+    color: $download-purple;
+    text-decoration: underline;
+  }
+}
+
+.download-plugin-list__name {
+  font-weight: 700;
+}
+
+.download-plugin-list__version {
+  color: #565656;
+  font-family: $download-mono;
+  font-size: 13px;
+  font-weight: 400;
+}
+
+.download-plugin-list__text {
+  color: #3a3a3a;
+  font-size: 14px;
+}
+
+// After downloading, and more.
+.download-next {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px 48px;
+  padding-top: 24px;
+  border-top: 1px solid #d0d0d0;
+
+  > section {
+    display: flex;
+    flex: 1 1 420px;
+    flex-direction: column;
+    gap: 12px;
+    min-width: 0;
+  }
+}
+
+.download-next__buttons,
+.download-next__links {
+  display: flex;
+  flex-wrap: wrap;
+  padding: 0;
+  list-style: none;
+
+  li {
+    margin: 0;
+  }
+}
+
+.download-next__buttons {
+  gap: 8px;
+}
+
+.download-next__links {
+  gap: 6px 20px;
+  font-size: 15px;
+
+  a {
+    font-weight: 700;
+  }
+}
+
+// Phones: the recommended download stacked, with its button across.
+@media (max-width: 699px) {
+  .download-hero {
+    padding: 24px 20px;
+  }
+
+  .download-hero__action {
+    flex: 1 1 100%;
+    align-items: stretch;
+    text-align: center;
+
+    .download-button {
+      justify-content: center;
+    }
+  }
+
+  .download-main .download-hero__text h2 {
+    font-size: 24px;
+  }
+
+  .download-alpha--main,
+  .download-plugins-card {
+    padding: 20px 22px;
+  }
+}

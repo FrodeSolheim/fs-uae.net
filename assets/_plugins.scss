@@ -158,15 +158,11 @@
 .plugins a.plugin-button--primary {
   height: 44px;
   padding: 0 20px;
-  border-color: #4a2050;
-  background: #602c68;
-  box-shadow: none;
-  color: #fff;
+  @include plum-button;
   font-size: 15px;
 
   &:hover {
-    background: #3f1a45;
-    color: #fff;
+    @include plum-button-hover;
   }
 }
 

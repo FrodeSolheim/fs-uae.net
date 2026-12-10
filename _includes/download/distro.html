@@ -1,0 +1,112 @@
+{%- comment -%}
+  A distribution's download page (download/ubuntu.html, debian.html, fedora.html and
+  opensuse.html), for page.distro, its entry in _data/packages.yml: add the package repository on
+  the openSUSE Build Service for the chosen version (step 1, assets/download.js), install the
+  packages, start, and stay up to date. The commands are as OBS's own download page makes them for
+  the distribution's package manager (apt, dnf or zypper), with sudo.
+{%- endcomment -%}
+{%- assign obs = site.data.packages.obs -%}
+{%- assign distro = site.data.packages[page.distro] -%}
+{%- assign package_names = site.data.packages.packages | map: "name" | join: " " -%}
+{%- assign repo_file = obs.project | append: ".repo" -%}
+<div class="download-platform" data-download>
+  <div class="download-platform__steps">
+    {%- capture step_body %}
+    {% include download/choices.html choices=distro.versions %}
+    {%- for option in distro.versions.options %}
+    <div class="download-variant" data-variant="{{ option.value }}">
+      <h3 class="download-variant__heading">{{ option.name }}</h3>
+      {%- capture commands -%}
+      {%- case distro.manager -%}
+      {%- when "apt" -%}
+echo 'deb {{ obs.repositories_url }}{{ option.repository }}/ /' | sudo tee /etc/apt/sources.list.d/{{ obs.project }}.list
+curl -fsSL {{ obs.keys_url }}{{ option.repository }}/Release.key | gpg --dearmor | sudo tee /etc/apt/trusted.gpg.d/{{ obs.project | replace: ":", "_" }}.gpg > /dev/null
+      {%- when "dnf" -%}
+      {%- if option.dnf4 -%}
+sudo dnf config-manager --add-repo {{ obs.keys_url }}{{ option.repository }}/{{ repo_file }}
+      {%- else -%}
+sudo dnf config-manager addrepo --from-repofile={{ obs.keys_url }}{{ option.repository }}/{{ repo_file }}
+      {%- endif -%}
+      {%- when "zypper" -%}
+sudo zypper addrepo {{ obs.keys_url }}{{ option.repository }}/{{ repo_file }}
+sudo zypper refresh
+      {%- endcase -%}
+      {%- endcapture %}
+      {% include download/code.html code=commands %}
+    </div>
+    {%- endfor %}
+    {%- if distro.key_note %}
+    <p>{{ distro.key_note }}</p>
+    {%- endif %}
+    <p class="download-warning">
+      {%- include icon.html name="warning" -%}
+      <span>{{ distro.warning }}</span>
+    </p>
+    {%- endcapture %}
+    {%- include download/step.html number=1 id="step-repository" title="Add the FS-UAE repository" body=step_body %}
+
+    {%- capture step_body %}
+    <p>Install the emulator, the launcher and, if you like, the full-screen Arcade frontend:</p>
+    {%- capture commands -%}
+    {%- case distro.manager -%}
+    {%- when "apt" -%}
+sudo apt update
+sudo apt install {{ package_names }}
+    {%- else -%}
+sudo {{ distro.manager }} install {{ package_names }}
+    {%- endcase -%}
+    {%- endcapture %}
+    {% include download/code.html code=commands %}
+    <table class="download-packages">
+      <caption class="visually-hidden">The packages</caption>
+      <tbody>
+        {%- for package in site.data.packages.packages %}
+        <tr>
+          <th scope="row">{{ package.name }}</th>
+          <td>{{ package.text }}</td>
+        </tr>
+        {%- endfor %}
+      </tbody>
+    </table>
+    {%- endcapture %}
+    {%- include download/step.html number=2 id="step-install" title="Install the packages" body=step_body %}
+
+    {%- capture step_body %}
+    <p>
+      Open FS-UAE Launcher from your applications, or run <code>fs-uae-launcher</code> in a terminal.
+      Then add your Kickstart ROMs and a game or disk image.
+    </p>
+    {% include download/start-links.html %}
+    {%- endcapture %}
+    {%- include download/step.html number=3 id="step-start" title="Start FS-UAE" body=step_body %}
+
+    {%- capture step_body %}
+    <p>
+      New FS-UAE versions now arrive with your normal system updates — through {{ distro.updater }},
+      or with <code>{{ distro.upgrade }}</code>.
+    </p>
+    {%- endcapture %}
+    {%- include download/step.html number=4 id="step-updates" title="Staying up to date" body=step_body %}
+  </div>
+
+  <div class="download-platform__side">
+    <section class="download-card download-card--side" aria-labelledby="supported">
+      <h2 id="supported">Supported versions</h2>
+      <p>{{ distro.name }} {{ distro.versions.options | map: "name" | join: ", " }}</p>
+      <p><strong>Packages:</strong> {{ distro.arch }}</p>
+      {%- if distro.derivatives %}
+      <p class="download-muted">{{ distro.derivatives }}</p>
+      {%- endif %}
+      <p class="download-more"><a href="{{ obs.download_url }}">The repository on openSUSE Build Service →</a></p>
+    </section>
+    {%- include download/plugins.html platform="Linux" only="x86-64" %}
+    <section class="download-card download-card--side" aria-labelledby="other-ways">
+      <h2 id="other-ways">Other ways to install</h2>
+      <p>The portable archives work on {{ distro.name }} too, without adding a repository or installing anything.</p>
+      <p class="download-more"><a href="/download/linux/">Portable archives →</a></p>
+    </section>
+    {%- include download/alpha.html platform="linux" name="Linux" %}
+    {%- include download/back.html url="/download/linux/" text="Linux downloads" %}
+  </div>
+</div>
+<script src="{{ "/assets/download.js" | relative_url }}" defer></script>

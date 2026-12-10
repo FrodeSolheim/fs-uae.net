@@ -5,7 +5,7 @@ tags: [docs, options, uae_option]
 
 description: Enable default chipset features for a specific model
 default:
-example: -
+example: "-"
 type: choice
 ---
 

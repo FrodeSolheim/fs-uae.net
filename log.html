@@ -1,0 +1,89 @@
+---
+layout: default
+title: Log files
+permalink: /log/
+nav_section: docs
+body_class: log-page
+intro: FS-UAE 3 and FS-UAE 5 keep their logs in different places. Choose your version.
+# The versions' log files pages, a card each. A card's status (Stable, Alpha or Older) comes from
+# _data/releases.yml: Stable when the major version is the stable version's, Alpha when it is the
+# alpha's. The stable version's card comes first, as the default (plum edge, primary button), then
+# the alpha's, then older versions'.
+versions:
+  - major: "5"
+    name: FS-UAE 5
+    url: /docs/5/log-files/
+    text: The next version, still in alpha.
+    files_label: Log file
+    files: [FS-UAE-5.log.txt]
+  - major: "3"
+    name: FS-UAE 3
+    url: /docs/3/log-files/
+    text: The stable version, with FS-UAE Launcher.
+    files_label: Log files
+    files: [fs-uae.log.txt, fs-uae-launcher.log.txt]
+---
+{%- comment -%}
+  /log: the short address forum posts and old links use. It only sends people on to their version's
+  log files page in the docs, as the site can't tell which version they use. Not in the docs' search
+  index (not a docs page). /logging/, /logs/ and /log-files-needed/ redirect here (_redirects/).
+{%- endcomment -%}
+{%- assign stable_major = site.data.releases.stable.version | split: "." | first -%}
+{%- assign alpha_major = site.data.releases.alpha.version | split: "." | first -%}
+{%- assign site_host = site.url | remove: "https://" | remove: "http://" -%}
+<div class="log-chooser">
+  <p class="log-lead">
+    If you’re here, you have probably been asked for your log files, to attach to a forum post or to
+    send by e-mail. They record what FS-UAE did, which helps find the cause of a problem.
+  </p>
+
+  <div class="log-versions">
+    {%- assign statuses = "Stable,Alpha,Older" | split: "," %}
+    {%- for wanted in statuses %}
+    {%- for version in page.versions %}
+    {%- if version.major == stable_major %}
+    {%- assign status = "Stable" %}
+    {%- elsif version.major == alpha_major %}
+    {%- assign status = "Alpha" %}
+    {%- else %}
+    {%- assign status = "Older" %}
+    {%- endif %}
+    {%- if status != wanted %}{% continue %}{% endif %}
+    <a class="log-version{% if status == "Stable" %} log-version--default{% endif %}" href="{{ version.url }}" aria-labelledby="log-version-{{ version.major }}">
+      <span class="log-version__head">
+        <span class="log-version__title" id="log-version-{{ version.major }}">{{ version.name }}</span>
+        <span class="log-version__pill log-version__pill--{{ status | downcase }}">{{ status }}</span>
+      </span>
+      <span class="log-version__text">{{ version.text }}</span>
+      <span class="log-version__files">{{ version.files_label }}:
+        {% for file in version.files -%}
+        {%- unless forloop.first %}{% if forloop.last %} and {% else %}, {% endif %}{% endunless -%}
+        <code>{{ file }}</code>
+        {%- endfor -%}
+      </span>
+      <span class="log-version__spacer"></span>
+      <span class="log-version__button{% if status == "Stable" %} log-version__button--primary{% endif %}">Where to find {% if version.files.size > 1 %}them{% else %}it{% endif %} →</span>
+      <span class="log-version__url">{{ site_host }}{{ version.url | split: "/" | join: "/" }}</span>
+    </a>
+    {%- endfor %}
+    {%- endfor %}
+  </div>
+
+  <div class="log-help">
+    <section aria-labelledby="log-which">
+      <h2 id="log-which">Not sure which one you have?</h2>
+      <p>
+        If you start games from FS-UAE Launcher, you’re using FS-UAE 3. FS-UAE 5 shows its version,
+        such as {{ site.data.releases.alpha.version }}, in the window’s title bar.
+      </p>
+    </section>
+    <section aria-labelledby="log-bugs">
+      <h2 id="log-bugs">Reporting a bug?</h2>
+      <p>The reporting guide explains what to include, and how to attach your log.</p>
+      <ul class="log-help__links">
+        <li><a href="/docs/3/reporting-bugs/">Reporting bugs in FS-UAE 3</a></li>
+        <li><a href="/docs/5/reporting-bugs/">Reporting bugs in FS-UAE 5</a></li>
+      </ul>
+    </section>
+  </div>
+</div>

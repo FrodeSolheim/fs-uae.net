@@ -4,6 +4,8 @@ order: 2
 category: Emulation
 version: 3.8.9
 summary: Adds PowerPC (PPC) emulation, needed for PPC accelerator boards such as the CyberStorm PPC.
+tagline: PowerPC
+short: PowerPC emulation
 compatibility: both
 platforms: [Windows, macOS, Linux]
 icon: chip

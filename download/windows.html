@@ -1,61 +1,85 @@
 ---
 layout: download
-title: Download
+title: FS-UAE for Windows
 permalink: /download/windows/
+body_class: download-page
+intro: Version `{stable_version}` for 64-bit Windows, as an installer or a portable version.
+# Step 1 (_includes/download/choices.html). The values are the variants' keys in _data/releases.yml.
+choices:
+  label: Package type
+  options:
+    - value: installer
+      name: Installer
+      text: One file. Installs FS-UAE and the launcher together.
+      recommended: true
+    - value: portable
+      name: Portable
+      text: Two ZIP files, no installation needed.
 ---
+{%- comment -%}
+  FS-UAE for Windows: four steps, which follow the choice in step 1 between the installer and the
+  portable version (assets/download.js). The parts are in _includes/download/, as on the macOS
+  page, and the files in _data/releases.yml (stable.files.windows).
+{%- endcomment -%}
+<div class="download-platform" data-download>
+  <div class="download-platform__steps">
+    {%- capture step_body %}{% include download/choices.html %}{% endcapture %}
+    {%- include download/step.html number=1 id="step-choose" title="Installer or portable?" body=step_body %}
 
-<h2>Windows</h2>
-<p>The easiest way to get started with FS-UAE on Windows is to download and run the installer:</p>
-<div class="fs-file-downloads">
-  <!--<div class="fs-file-downloads-arch">x86-64</div>-->
-  <div class="fs-file-download">
-    <a class="fs-filename" href="https://github.com/FrodeSolheim/fs-uae/releases/download/v3.2.35/FS-UAE_3.2.35_Windows_x86-64.exe">FS-UAE_3.2.35_Windows_x86-64.exe</a>
+    {%- capture step_body %}{% include download/files.html files=site.data.releases.stable.files.windows %}{% endcapture %}
+    {%- include download/step.html number=2 id="step-download" title="Download" body=step_body %}
+
+    {%- capture step_body %}
+    <div class="download-variant" data-variant="installer">
+      <h3 class="download-variant__heading">Installer</h3>
+      <p>Run the installer and follow the steps. It installs both FS-UAE and FS-UAE Launcher.</p>
+    </div>
+    <div class="download-variant" data-variant="portable">
+      <h3 class="download-variant__heading">Portable</h3>
+      <p>
+        Extract both ZIP files into the same folder, so the two folders sit side by side. FS-UAE
+        Launcher looks for the emulator next to itself.
+      </p>
+      <p>
+        To keep your settings and files in that folder too, instead of in
+        <code>Documents/FS-UAE</code>, create an empty file called <code>Portable.ini</code> in it.
+      </p>
+    </div>
+    {%- endcapture %}
+    {%- include download/step.html number=3 id="step-install" title="Install" body=step_body %}
+
+    {%- capture step_body %}
+    <div class="download-variant" data-variant="installer">
+      <h3 class="download-variant__heading">Installer</h3>
+      <p>
+        Start FS-UAE Launcher from the Start menu, then add your Kickstart ROMs and a game or disk
+        image.
+      </p>
+    </div>
+    <div class="download-variant" data-variant="portable">
+      <h3 class="download-variant__heading">Portable</h3>
+      <p>
+        Run <code>fs-uae-launcher.exe</code> in <code>FS-UAE-Launcher/Windows/x86-64</code>, then
+        add your Kickstart ROMs and a game or disk image.
+      </p>
+    </div>
+    {% include download/start-links.html %}
+    {%- endcapture %}
+    {%- include download/step.html number=4 id="step-start" title="Start FS-UAE" body=step_body %}
+  </div>
+
+  <div class="download-platform__side">
+    <section class="download-card download-card--side" aria-labelledby="requirements">
+      <h2 id="requirements">Requirements</h2>
+      <p><strong>Windows:</strong> 64-bit (x86-64)</p>
+      <p class="download-muted">
+        With <code>Portable.ini</code>, the portable version keeps everything in its own folder —
+        handy on a USB stick. See <a href="/docs/3/portable-mode/">Portable mode</a>.
+      </p>
+    </section>
+    {%- include download/plugins.html platform="Windows" %}
+    {%- include download/alpha.html platform="windows" name="Windows" %}
+    {%- include download/back.html %}
   </div>
 </div>
-
-
-<p>
-  Alternatively, you can download the two
-  <samp class="fileext">.zip</samp>
-  archives and extract the contained
-  <samp class="dirname">FS-UAE</samp>
-  and <samp class="dirname">FS-UAE-Launcher</samp>
-  folders to wherever you like.
-  <strong> You must keep these two folders stored alongside each other. </strong>
-  The <samp class="filename">fs-uae-launcher.exe</samp>
-  executable is found within
-  <samp class="dirname">FS-UAE-Launcher/Windows/x86-64</samp>. A Windows installer is currently not available.
-</p>
-<div class="fs-file-downloads">
-  <!--<div class="fs-file-downloads-arch">x86-64</div>-->
-  <div class="fs-file-download">
-    <a class="fs-filename" href="https://github.com/FrodeSolheim/fs-uae/releases/download/v3.2.35/FS-UAE_3.2.35_Windows_x86-64.zip">FS-UAE_3.2.35_Windows_x86-64.zip</a>
-    <!--<span class="fs-file-download-size">(8.6 MB)
-    </span>-->
-  </div>
-  <div class="fs-file-download">
-    <a class="fs-filename" href="https://github.com/FrodeSolheim/fs-uae-launcher/releases/download/v3.2.35/FS-UAE-Launcher_3.2.35_Windows_x86-64.zip">FS-UAE-Launcher_3.2.35_Windows_x86-64.zip</a>
-    <!--<span class="fs-file-download-size">(50 MB)
-    </span>-->
-  </div>
-</div>
-
-<p></p>
-<h2>Plugins</h2>
-
-{%- include plugins-description-paragraph.html -%}
-
-<div class="fs-file-downloads">
-  <!--<div class="fs-file-downloads-arch">x86-64</div>-->
-  <div class="fs-file-download">
-    <a class="fs-filename" href="/files/CAPSImg/Stable/5.1.3/CAPSImg_5.1.3_Windows_x86-64.zip">CAPSImg_5.1.3_Windows_x86-64.zip</a>
-    <!--<span class="fs-file-download-size">(0.1 MB)
-    </span>-->
-  </div>
-  <div class="fs-file-download">
-    <a class="fs-filename" href="/files/QEMU-UAE/Stable/3.8.9/QEMU-UAE_3.8.9_Windows_x86-64.zip">QEMU-UAE_3.8.9_Windows_x86-64.zip</a>
-    <!--<span class="fs-file-download-size">(2.9 MB)
-    </span>-->
-  </div>
-</div>
-{%- include plugins-install-paragraph.html -%}
+<script src="{{ "/assets/download.js" | relative_url }}" defer></script>

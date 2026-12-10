@@ -1,0 +1,215 @@
+// /log (log.html): a card per version, linking to its log files page in the docs, and help below.
+
+.log-page .page-content {
+  padding-top: 40px;
+  padding-bottom: 72px;
+}
+
+.log-chooser {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  color: #262626;
+  font-family: Inter, system-ui, sans-serif;
+  font-size: 15px;
+  line-height: 1.55;
+
+  h2,
+  p,
+  ul {
+    margin: 0;
+  }
+}
+
+// Why people usually come here.
+.log-lead {
+  max-width: 720px;
+  color: #3a3a3a;
+  font-size: 16px;
+}
+
+.log-versions {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr));
+  gap: 16px;
+}
+
+// The whole card is the link, labelled by its title.
+a.log-version,
+a.log-version:visited {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+  min-width: 0;
+  padding: 28px 30px;
+  border: 1px solid #d8d8d8;
+  border-top: 4px solid #d8d8d8;
+  border-radius: 2px;
+  background: #f8f8f8;
+  color: #262626;
+  text-decoration: none;
+
+  &:hover {
+    border-color: #602c68;
+    color: #262626;
+    text-decoration: none;
+  }
+
+  &:focus-visible {
+    outline: 2px solid #602c68;
+    outline-offset: 3px;
+  }
+}
+
+// The stable version's card, the default.
+a.log-version--default,
+a.log-version--default:visited {
+  border-top-color: #602c68;
+}
+
+.log-version__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+}
+
+.log-version__title {
+  font-size: 26px;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+// The pill after the title.
+.log-version__pill {
+  padding: 1px 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.log-version__pill--alpha {
+  background: #fdebba;
+  color: #7a5000;
+}
+
+.log-version__pill--stable {
+  background: #e3ecf8;
+  color: #2d5590;
+}
+
+.log-version__pill--older {
+  background: #e4e4e4;
+  color: #3a3a3a;
+}
+
+.log-version__text {
+  color: #3a3a3a;
+  font-size: 16px;
+}
+
+.log-version__files {
+  font-size: 14px;
+
+  code {
+    padding: 1px 6px;
+    border: 0;
+    border-radius: 3px;
+    background: #e9e2eb;
+    color: #262626;
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    font-size: 13px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+  }
+}
+
+// Pushes the button down, so the cards' buttons line up when one card's text is longer.
+.log-version__spacer {
+  flex: 1;
+  margin-top: -14px;
+}
+
+// Looks like a button: the card is the link.
+.log-version__button {
+  display: inline-flex;
+  align-items: center;
+  box-sizing: border-box;
+  height: 44px;
+  padding: 0 18px;
+  border: 1px solid #bebebe;
+  border-radius: 2px;
+  background: linear-gradient(#f3f3f3, #e3e3e3);
+  box-shadow: inset 0 1px 0 #fff;
+  color: #262626;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.log-version__button--primary {
+  @include plum-button;
+}
+
+a.log-version:hover .log-version__button--primary {
+  @include plum-button-hover;
+}
+
+.log-version__url {
+  margin-top: -6px;
+  color: #565656;
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.log-help {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px 48px;
+  padding-top: 24px;
+  border-top: 1px solid #d0d0d0;
+
+  > section {
+    display: flex;
+    flex: 1 1 380px;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 0;
+  }
+
+  h2 {
+    color: #262626;
+    font-size: 18px;
+    font-weight: 800;
+    line-height: 1.6;
+  }
+
+  a,
+  a:visited {
+    color: #602c68;
+    font-weight: 700;
+  }
+
+  a:hover {
+    color: #3f1a45;
+  }
+
+  a:focus-visible {
+    outline: 2px solid #602c68;
+    outline-offset: 2px;
+  }
+}
+
+.log-help__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 20px;
+  padding: 0;
+  list-style: none;
+
+  li {
+    margin: 0;
+  }
+}

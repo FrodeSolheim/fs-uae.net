@@ -1,12 +1,158 @@
 ---
 layout: download
-title: Download
+title: Download FS-UAE
 permalink: /download/
+body_class: download-page
+intro: Free and open source, for Windows, macOS and Linux. The current version is `{stable_version}`.
 ---
+{%- comment -%}
+  The Download page: the recommended download for the visitor's platform, every platform's card
+  (_data/download.yml), the alpha, the plugins, and what to do next. Without JavaScript, or on a
+  platform it doesn't know (phones and tablets), the recommended download is neutral, without a
+  button; assets/download-main.js shows the visitor's platform in it, and marks its card and its
+  alpha button. Everything else is in the page as it is.
+{%- endcomment -%}
+{%- assign stable = site.data.releases.stable -%}
+{%- assign alpha = site.data.releases.alpha -%}
+{%- assign platforms = site.data.download.platforms -%}
+<div class="download-main" data-download-main>
 
-<p>Choose your system above for the downloads of FS-UAE {{ site.data.releases.stable.version }} and FS-UAE Launcher, and how to install them.</p>
+  <section class="download-hero" aria-labelledby="hero-none">
+    <div class="download-hero__icon">
+      <span data-platform-show="none">{% include icon.html name="download" %}</span>
+      {%- for platform in platforms %}
+      <span data-platform-show="{{ platform.key }}" hidden>{% include icon.html name=platform.icon %}</span>
+      {%- endfor %}
+    </div>
 
-<p>
-  The FS-UAE {{ site.data.releases.alpha.version }} alpha, with the new interface, is on
-  <a href="{{ site.data.releases.alpha.url }}">GitHub</a>.
-</p>
+    <div class="download-hero__body" data-platform-show="none">
+      <div class="download-hero__text">
+        <h2 id="hero-none">FS-UAE {{ stable.version }}</h2>
+        <p class="download-hero__description">Choose your platform below.</p>
+        <p class="download-hero__meta">
+          Released {{ stable.released | date: "%Y-%m-%d" }} · <a href="{{ stable.notes }}">Release notes</a>
+        </p>
+      </div>
+    </div>
+    {%- for platform in platforms %}
+    <div class="download-hero__body" data-platform-show="{{ platform.key }}" hidden>
+      <div class="download-hero__text">
+        <p class="download-hero__eyebrow">Recommended for your computer</p>
+        <h2 id="hero-{{ platform.key }}">FS-UAE {{ stable.version }} for {{ platform.name }}</h2>
+        <p class="download-hero__description">{{ platform.description }}</p>
+        <p class="download-hero__meta">
+          Released {{ stable.released | date: "%Y-%m-%d" }} · <a href="{{ stable.notes }}">Release notes</a>
+          · {{ platform.requirement }}
+        </p>
+      </div>
+      <div class="download-hero__action">
+        <a class="download-button download-button--large" href="{{ platform.url }}">
+          {%- include icon.html name="download" -%}
+          Download for {{ platform.name }}
+        </a>
+        <p>Not on {{ platform.name }}? <a href="#other">Other platforms ↓</a></p>
+      </div>
+    </div>
+    {%- endfor %}
+  </section>
+
+  <section class="download-section" id="other" aria-labelledby="other-heading">
+    <h2 id="other-heading">All platforms</h2>
+    <div class="download-platforms">
+      {%- for platform in platforms %}
+      <section class="download-platform-card" data-platform-card="{{ platform.key }}" aria-labelledby="platform-{{ platform.key }}">
+        <h3 id="platform-{{ platform.key }}">
+          {%- include icon.html name=platform.icon -%}
+          {{ platform.name }}
+          <span class="download-pill" hidden data-platform-pill>Your system</span>
+        </h3>
+        <p>{{ platform.text }}</p>
+        {%- if platform.distros %}
+        <ul class="download-chips">
+          {%- for distro in site.data.download.distros %}
+          <li><a href="{{ distro.url }}">{{ distro.name }}</a></li>
+          {%- endfor %}
+        </ul>
+        {%- endif %}
+        <p class="download-platform-card__action">
+          <a class="download-button download-button--secondary" href="{{ platform.url }}">
+            {%- include icon.html name="download" -%}
+            Download for {{ platform.name }}
+          </a>
+        </p>
+      </section>
+      {%- endfor %}
+    </div>
+  </section>
+
+  <div class="download-extras">
+    <section class="download-alpha download-alpha--main" id="alpha" aria-labelledby="alpha-heading">
+      <h2 id="alpha-heading"><span class="download-alpha__badge">Alpha</span> Try FS-UAE {{ alpha.version }}</h2>
+      <p>
+        The next major version, with a new interface on a new technical foundation. In time, it will
+        do what FS-UAE Launcher and FS-UAE Arcade do, as one all-in-one program. Unfinished — expect
+        missing features and rough edges.
+      </p>
+      <ul class="download-alpha__buttons">
+        {%- for button in alpha.buttons %}
+        {%- if button.files %}
+        {%- assign button_files = alpha.files[button.files] %}
+        {%- if button.variant %}
+        {%- assign button_file = button_files | where: "variant", button.variant | first %}
+        {%- else %}
+        {%- assign button_file = button_files | first %}
+        {%- endif %}
+        {%- assign button_url = button_file.url %}
+        {%- else %}
+        {%- assign button_url = button.url %}
+        {%- endif %}
+        <li>
+          <a class="download-alpha__button" href="{{ button_url }}"{% if button.platform %} data-alpha-platform="{{ button.platform }}"{% endif %}>
+            {%- include icon.html name="download" -%}
+            {{ button.name }}
+          </a>
+        </li>
+        {%- endfor %}
+      </ul>
+      <p><a class="download-more" href="{{ alpha.notes }}">What’s new in {{ alpha.version }} →</a></p>
+    </section>
+
+    <section class="download-card download-plugins-card" aria-labelledby="plugins-heading">
+      <h2 id="plugins-heading">Optional plugins</h2>
+      <ul class="download-plugin-list">
+        {%- assign plugins = site.fs_plugins | sort: "order" %}
+        {%- for plugin in plugins %}
+        {%- if plugin.short == nil or plugin.coming_soon %}{% continue %}{% endif %}
+        <li>
+          <a href="{{ plugin.url }}">
+            <span class="download-plugin-list__name">{{ plugin.title }} <span class="download-plugin-list__version">{{ plugin.version }}</span></span>
+            <span class="download-plugin-list__text">{{ plugin.short }}</span>
+          </a>
+        </li>
+        {%- endfor %}
+      </ul>
+      <p><a class="download-more" href="/plugins/">All plugins →</a></p>
+    </section>
+  </div>
+
+  <div class="download-next">
+    <section aria-labelledby="after-heading">
+      <h2 id="after-heading">After downloading</h2>
+      <ul class="download-next__buttons">
+        <li><a class="download-button download-button--secondary" href="/docs/3/getting-started/">Getting started</a></li>
+        <li><a class="download-button download-button--secondary" href="/docs/3/kickstart-roms/">Kickstart ROMs</a></li>
+        <li><a class="download-button download-button--secondary" href="/docs/3/faq/">FAQ</a></li>
+      </ul>
+    </section>
+    <section aria-labelledby="more-heading">
+      <h2 id="more-heading">More</h2>
+      <ul class="download-next__links">
+        <li><a href="{{ stable.releases_url }}">Older versions</a></li>
+        <li><a href="{{ stable.source_url }}">Source code</a></li>
+        <li><a href="{{ stable.notes }}">Release notes</a></li>
+        <li><a href="{{ stable.checksums_url }}">File checksums</a></li>
+      </ul>
+    </section>
+  </div>
+</div>
+<script src="{{ "/assets/download-main.js" | relative_url }}" defer></script>

@@ -5,15 +5,22 @@
 // The page under the header (minima's body background), as on the front page.
 $background-color: #ececec;
 
+// The side column's width, beside the main column (flex: 999 1 640px), on the front page and the
+// Windows download page.
+$side-column-width: 380px;
+
 @import "minima";
 @import "fs-uae";
 @import "text";
+@import "buttons";
 
 @import "page-header";
 @import "footer";
 @import "hero";
 @import "docs";
 @import "plugins";
+@import "download";
+@import "log";
 @import "support";
 @import "donate";
 @import "privacy";

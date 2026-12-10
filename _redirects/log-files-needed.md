@@ -1,4 +1,4 @@
 ---
 layout: redirect2
-redirect_to: /logging/
+redirect_to: /log/
 ---

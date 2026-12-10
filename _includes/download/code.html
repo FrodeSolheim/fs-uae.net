@@ -1,0 +1,12 @@
+{%- comment -%}
+  A block of commands with a copy button: include.code, the text (shown as it is). The button
+  (assets/download.js) copies the text, and says "Copied" for a moment; without JavaScript it is
+  hidden, and the text can be selected. Long lines scroll, they don't wrap.
+{%- endcomment %}
+<div class="download-code">
+  <pre><code>{{ include.code | strip | escape }}</code></pre>
+  <button type="button" class="download-code__copy" aria-label="Copy commands" hidden data-copy>
+    {%- include icon.html name="copy" -%}
+    <span data-copy-label>Copy</span>
+  </button>
+</div>

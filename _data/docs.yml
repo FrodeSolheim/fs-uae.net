@@ -10,9 +10,10 @@ versions:
     archived: false
   - id: "5"
     name: FS-UAE 5
-    status: Alpha
-    # None yet: the documentation for FS-UAE 5 is still to come (docs/5/).
-    url:
+    status: Alpha, a few pages so far
+    # The documentation for FS-UAE 5 is just starting (docs/5/), with its own menu
+    # (_includes/docs-menu.html).
+    url: /docs/5/
     archived: false
 
 # The version that archived sections point to.

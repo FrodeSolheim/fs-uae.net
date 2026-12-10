@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32"><defs><clipPath id="s32-clip"><path d="M11.673 2.000L20.327 2.000C23.112 2.000 24.505 2.000 26.004 2.474C27.641 3.070 28.930 4.359 29.526 5.996C30.000 7.495 30.000 8.888 30.000 11.673L30.000 20.327C30.000 23.112 30.000 24.505 29.526 26.004C28.930 27.641 27.641 28.930 26.004 29.526C24.505 30.000 23.112 30.000 20.327 30.000L11.673 30.000C8.888 30.000 7.495 30.000 5.996 29.526C4.359 28.930 3.070 27.641 2.474 26.004C2.000 24.505 2.000 23.112 2.000 20.327L2.000 11.673C2.000 8.888 2.000 7.495 2.474 5.996C3.070 4.359 4.359 3.070 5.996 2.474C7.495 2.000 8.888 2.000 11.673 2.000Z"/></clipPath></defs><g clip-path="url(#s32-clip)"><g transform="translate(2.000 2.000) scale(0.027344)">
+  <defs>
+    <linearGradient id="s32-rainbow" gradientUnits="userSpaceOnUse" x1="0" y1="240.64" x2="0" y2="783.36">
+      <stop offset="0.0" stop-color="#ff3b30"/>
+      <stop offset="0.2" stop-color="#ff9f0a"/>
+      <stop offset="0.4" stop-color="#ffd60a"/>
+      <stop offset="0.6" stop-color="#2fd15a"/>
+      <stop offset="0.8" stop-color="#2fd3ff"/>
+      <stop offset="1.0" stop-color="#1e6bff"/>
+    </linearGradient>
+  </defs>
+  <rect id="s32-background" width="1024" height="1024" fill="#521a5a"/>
+  <g id="s32-mark" fill="url(#s32-rainbow)">
+    <polygon points="184.1,783.4 410.2,240.6 839.9,240.6 790.7,358.5 489.2,358.5 312.2,783.4"/>
+    <polygon points="372.6,783.4 524.4,418.8 765.6,418.8 716.5,536.7 603.4,536.7 500.7,783.4"/>
+  </g>
+</g></g></svg>

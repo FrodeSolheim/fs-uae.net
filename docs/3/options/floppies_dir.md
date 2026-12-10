@@ -3,7 +3,7 @@ layout: option
 title: floppies_dir
 tags: [docs, options, fsuae_option]
 
-default: [base_dir]/Floppies
+default: "[base_dir]/Floppies"
 ---
 
 Search for (relative) floppy image paths relative to this dir (in addition

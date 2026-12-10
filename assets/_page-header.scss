@@ -245,68 +245,43 @@ $page-header-intro-bottom: 32px;
   }
 }
 
-// With tabs, which sit on the header's bottom edge.
-.page-header--download-tabs .page-header__intro {
-  padding-bottom: 0;
-}
+// The trail above the title (page.breadcrumb): the pages above this one, then this one's name.
+.page-header__breadcrumb {
+  font-size: 14px;
+  line-height: 1.5;
 
-// The Download pages' platform tabs. Without an intro above them, they end where the header of a
-// page with a two-line intro does (Plugins, Support): 8px gap + two 17px lines at 1.55 + the intro's
-// bottom padding, less the tabs' 52px.
-.page-header__tabs {
-  margin-top: calc(2 * 17px * 1.55 + #{$page-header-intro-bottom} - 52px);
-  // Scroll rather than squash or wrap on narrow screens.
-  overflow-x: auto;
-  scrollbar-width: thin;
-
-  ul {
+  ol {
     display: flex;
-    gap: 4px;
+    flex-wrap: wrap;
     margin: 0;
     padding: 0;
     list-style: none;
   }
 
   li {
-    flex: none;
     margin: 0;
+    color: #e7c9ea;
+  }
+
+  .page-header__breadcrumb-sep {
+    margin: 0 8px;
   }
 
   a,
   a:visited {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    box-sizing: border-box;
-    height: 52px;
-    padding: 0 22px;
-    border-radius: 3px 3px 0 0;
-    background: rgba(255, 255, 255, 0.12);
     color: #fff;
-    font-size: 16px;
-    font-weight: 500;
     text-decoration: none;
-    white-space: nowrap;
   }
 
   a:hover {
-    background: rgba(255, 255, 255, 0.2);
     color: #fff;
-    text-decoration: none;
-  }
-
-  a[aria-current="page"] {
-    background: #ececec; // The page's colour: the tab runs into the content.
-    color: #262626;
+    text-decoration: underline;
   }
 
   a:focus-visible {
     outline: 2px solid #fff;
-    outline-offset: -4px;
-  }
-
-  a[aria-current="page"]:focus-visible {
-    outline-color: #602c68;
+    outline-offset: 2px;
+    border-radius: 2px;
   }
 }
 

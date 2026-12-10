@@ -187,10 +187,9 @@ ul.support-docs {
   box-sizing: border-box;
   height: 48px;
   padding: 0 22px;
-  border: 1px solid #4a2050;
+  border: 1px solid;
   border-radius: 2px;
-  background: #602c68;
-  color: #fff;
+  @include plum-button;
   font-size: 16px;
   font-weight: 700;
   text-decoration: none;
@@ -202,8 +201,7 @@ ul.support-docs {
   }
 
   &:hover {
-    background: #3f1a45;
-    color: #fff;
+    @include plum-button-hover;
   }
 }
 

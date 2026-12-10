@@ -171,10 +171,7 @@
   display: flex;
   height: 56px;
   padding: 0 28px;
-  border-color: #4a2050;
-  background: #602c68;
-  box-shadow: none;
-  color: #fff;
+  @include plum-button;
   font-size: 18px;
 
   .icon {
@@ -183,8 +180,7 @@
   }
 
   &:hover {
-    background: #3f1a45;
-    color: #fff;
+    @include plum-button-hover;
   }
 }
 

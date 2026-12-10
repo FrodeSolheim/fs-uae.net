@@ -63,7 +63,7 @@ file, FS-UAE waits for you to drop a game or a disk on the window, or to choose 
 - FS-UAE 5 keeps its files in its own data folder. To use the folder you use with FS-UAE 3 and
   FS-UAE Launcher instead, choose it on the Folders page in Settings.
 - FS-UAE 5 needs OpenGL 2.1.
-- The log file is now `FS-UAE-5.log.txt`; see [log files](/logging/) for where to find it.
+- The log file is now `FS-UAE-5.log.txt`; see [log files](/log/) for where to find it.
 
 ## Download
 

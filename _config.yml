@@ -78,18 +78,14 @@ defaults:
       type: fs_plugins
     values:
       layout: plugin
-  # The Download pages' header: the platform tabs (_data/download.yml), and no intro.
-  - scope:
-      path: download.html
-    values: &download_header
-      header_slot: download-tabs
-  - scope:
-      path: "download/*"
-    values: *download_header
   - scope:
       path: docs/3
     values:
       docs_version: "3"
+  - scope:
+      path: docs/5
+    values:
+      docs_version: "5"
 
 collections:
   redirects:
