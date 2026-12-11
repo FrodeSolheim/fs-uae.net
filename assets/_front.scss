@@ -125,6 +125,14 @@ body.front {
     }
   }
 
+  // 400px tall, as openretro.org's, where the screenshot is beside the text (the rest is below the
+  // row); below the text, the hero is as tall as it needs.
+  @media (min-width: 1136px) {
+    .fp-hero {
+      min-height: 400px;
+    }
+  }
+
   .fp-hero-row {
     display: flex;
     flex-wrap: wrap;
