@@ -28,11 +28,11 @@ url: "https://fs-uae.net" # the base hostname & protocol for your site, e.g. htt
 twitter_username:
 github_username:  FrodeSolheim
 
-# Donations (donate.html). GitHub Sponsors is the main option when github_sponsors_enabled is true;
-# until the sponsor page exists it is false, and PayPal takes its place.
+# Donations (donate.html). GitHub Sponsors is the main option when github_sponsors_enabled is true,
+# with PayPal as the alternative; set it to false to make PayPal the main option again.
 donations:
   github_sponsors: https://github.com/sponsors/FrodeSolheim
-  github_sponsors_enabled: false
+  github_sponsors_enabled: true
   # A PayPal Donate button (made in the PayPal account for frode@fs-uae.net): one-time or monthly,
   # in euros.
   paypal: https://www.paypal.com/donate/?hosted_button_id=CPCNZEP4REFHW
