@@ -91,4 +91,4 @@ sudo {{ distro.manager }} install {{ package_names }}
     {%- include download/back.html url="/download/linux/" text="Linux downloads" %}
   </div>
 </div>
-<script src="{{ "/assets/download.js" | relative_url }}" defer></script>
+<script src="{{ "/assets/download.js" | versioned | relative_url }}" defer></script>

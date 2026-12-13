@@ -40,7 +40,6 @@ donations:
 # Build settings
 theme: minima
 plugins:
-  - jekyll-cache-bust
   - jekyll-feed
   - jekyll-redirect-from
 

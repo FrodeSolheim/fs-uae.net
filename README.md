@@ -35,6 +35,10 @@ This runs `bundle exec jekyll build`, and then [Pagefind](https://pagefind.app/)
 The `Deploy` workflow (`.github/workflows/deploy.yml`) builds the site for every push to `main`
 and uploads it to the server with rsync. Pull requests are only built.
 
+## Caching
+
+Stylesheets and scripts are linked with the `versioned` filter (`_plugins/versioned.rb`), which adds `?v=` and a hash of the file's content (for `main.css`, of the Sass files), so that their URLs change when they do: `{{ "/assets/download.js" | versioned | relative_url }}`. The server lets browsers keep such URLs for good, and makes them check everything else, the pages too, every time (`fs-uae.net.caddy` in the `infra` repository). Link a new stylesheet or script the same way.
+
 ## Other directories
 
 - `_scraped` - Contains a scraped copy of the old fs-uae.net wordpress site as of 2025-09-06.

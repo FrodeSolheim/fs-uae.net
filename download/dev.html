@@ -194,4 +194,4 @@ sudo {{ distro.manager }} install {{ dev_package_names }}
     {%- include download/back.html text="Releases" %}
   </div>
 </div>
-<script src="{{ "/assets/download.js" | relative_url }}" defer></script>
+<script src="{{ "/assets/download.js" | versioned | relative_url }}" defer></script>
