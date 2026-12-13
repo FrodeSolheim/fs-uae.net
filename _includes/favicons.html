@@ -3,8 +3,9 @@
   has 16, 32 and 48 px images (for browsers without SVG icons, and for tools that ask for
   /favicon.ico), and it and icon.svg are full-bleed rounded squares, as a browser tab adds its own
   space around the icon; apple-touch-icon.png is the master at 180 px, square, as iOS rounds the
-  corners itself. sizes="32x32" keeps Chrome from choosing the .ico over the SVG.
+  corners itself. sizes="32x32" keeps Chrome from choosing the .ico over the SVG. Versioned
+  (_plugins/versioned.rb), so that browsers fetch a new icon.
 {%- endcomment %}
-<link rel="icon" href="/favicon.ico" sizes="32x32">
-<link rel="icon" href="/icon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="icon" href="{{ "/favicon.ico" | versioned | relative_url }}" sizes="32x32">
+<link rel="icon" href="{{ "/icon.svg" | versioned | relative_url }}" type="image/svg+xml">
+<link rel="apple-touch-icon" href="{{ "/apple-touch-icon.png" | versioned | relative_url }}">

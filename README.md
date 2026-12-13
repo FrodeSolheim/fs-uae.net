@@ -37,7 +37,7 @@ and uploads it to the server with rsync. Pull requests are only built.
 
 ## Caching
 
-Stylesheets and scripts are linked with the `versioned` filter (`_plugins/versioned.rb`), which adds `?v=` and a hash of the file's content (for `main.css`, of the Sass files), so that their URLs change when they do: `{{ "/assets/download.js" | versioned | relative_url }}`. The server lets browsers keep such URLs for good, and makes them check everything else, the pages too, every time (`fs-uae.net.caddy` in the `infra` repository). Link a new stylesheet or script the same way.
+Stylesheets, scripts and the icons are linked with the `versioned` filter (`_plugins/versioned.rb`), which adds `?v=` and a hash of the file's content, so that their URLs change when they do: `{{ "/assets/download.js" | versioned | relative_url }}`. For `main.css`, the hash is of the Sass files and the files they link with `url(/assets/...)`, such as the fonts, and those links get their own `?v=` in the built stylesheet. The server lets browsers keep such URLs for good, and makes them check everything else, the pages too, every time (`fs-uae.net.caddy` in the `infra` repository). Link a new stylesheet or script the same way.
 
 ## Other directories
 
