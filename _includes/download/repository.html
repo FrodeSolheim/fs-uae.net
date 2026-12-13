@@ -1,0 +1,25 @@
+{%- comment -%}
+  The commands that add a package repository on the openSUSE Build Service, as OBS's own download
+  page makes them for the package manager (apt, dnf or zypper), with sudo: include.obs, a project in
+  _data/packages.yml (obs, or dev's), include.repository, its folder for the distribution version,
+  include.manager, and include.dnf4 for a Fedora version without dnf5.
+{%- endcomment -%}
+{%- assign repository_obs = include.obs -%}
+{%- assign repository_file = repository_obs.project | append: ".repo" -%}
+{%- capture commands -%}
+{%- case include.manager -%}
+{%- when "apt" -%}
+echo 'deb {{ repository_obs.repositories_url }}{{ include.repository }}/ /' | sudo tee /etc/apt/sources.list.d/{{ repository_obs.project }}.list
+curl -fsSL {{ repository_obs.keys_url }}{{ include.repository }}/Release.key | gpg --dearmor | sudo tee /etc/apt/trusted.gpg.d/{{ repository_obs.project | replace: ":", "_" }}.gpg > /dev/null
+{%- when "dnf" -%}
+{%- if include.dnf4 -%}
+sudo dnf config-manager --add-repo {{ repository_obs.keys_url }}{{ include.repository }}/{{ repository_file }}
+{%- else -%}
+sudo dnf config-manager addrepo --from-repofile={{ repository_obs.keys_url }}{{ include.repository }}/{{ repository_file }}
+{%- endif -%}
+{%- when "zypper" -%}
+sudo zypper addrepo {{ repository_obs.keys_url }}{{ include.repository }}/{{ repository_file }}
+sudo zypper refresh
+{%- endcase -%}
+{%- endcapture -%}
+{% include download/code.html code=commands -%}

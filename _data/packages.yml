@@ -12,6 +12,27 @@ obs:
   # OBS's download page for the package, with every distribution and version.
   download_url: https://software.opensuse.org/download.html?project=home%3AFrodeSolheim&package=fs-uae
 
+# The development builds (/download/dev/, download/dev.html): the project home:FrodeSolheim:dev,
+# made from every change, with the same distribution versions as home:FrodeSolheim (the versions
+# below) and everything the packages need, so that it works on its own.
+dev:
+  project: home:FrodeSolheim:dev
+  repositories_url: https://download.opensuse.org/repositories/home:/FrodeSolheim:/dev/
+  keys_url: https://download.opensuse.org/repositories/home:FrodeSolheim:dev/
+  project_url: https://build.opensuse.org/project/show/home:FrodeSolheim:dev
+  # The distributions, in the order of the dev page's choice (their keys below).
+  distros: [ubuntu, debian, fedora, opensuse]
+  # The packages, as the dev page installs them.
+  packages:
+    - name: fs-uae-5
+      text: FS-UAE 5, the new version (start it with <code>fs-uae-5</code>)
+    - name: fs-uae-3
+      text: FS-UAE 3, the emulator FS-UAE Launcher starts
+    - name: fs-uae-launcher
+      text: FS-UAE Launcher
+    - name: fs-uae-arcade
+      text: Optional full-screen frontend for TVs and arcade setups
+
 # The packages, as the distributions' pages install them.
 packages:
   - name: fs-uae

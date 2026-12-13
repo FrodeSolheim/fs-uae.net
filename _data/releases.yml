@@ -114,3 +114,131 @@ alpha:
         url: https://github.com/FrodeSolheim/fs-uae/releases/download/v5.0.8/FS-UAE_5.0.8_x86_64-linux-gnu.tar.xz
       - variant: ARM64
         url: https://github.com/FrodeSolheim/fs-uae/releases/download/v5.0.8/FS-UAE_5.0.8_aarch64-linux-gnu.tar.xz
+
+# The development builds (/download/dev/, download/dev.html): each program's GitHub pre-release
+# dev, which every change to main replaces. The files keep their names from build to build, so the
+# links need no updates; the page shows no versions (docs/adr/0002: no requests to GitHub for them).
+# The Linux packages are in _data/packages.yml (dev).
+# - repositories: the GitHub repositories, for the links to their changes (commits on main) and
+#   their dev release (every file, and SHA256SUMS).
+# - platforms: a row each, with a button for each file (label, else "Download"), and os: the
+#   system (windows, macos or linux) the page shows the row for, the choice in download/dev.html.
+# - start: what to do with the files, for each system (HTML).
+# - hidden: true to leave the product out of the page.
+dev:
+  products:
+    - id: suite
+      name: FS-UAE Suite
+      # Not shown for now, until the suite's dev bundles are sorted out.
+      hidden: true
+      text: >-
+        FS-UAE 3, FS-UAE Launcher (with FS-UAE Arcade) and FS-UAE 5 together, in one installer or
+        archive.
+      start:
+        windows: >-
+          The installer replaces an installed FS-UAE 3.2.35. The ZIP file unpacks into one folder:
+          start FS-UAE Launcher with <code>Launcher.exe</code>, or FS-UAE 5 with
+          <code>FS-UAE.exe</code>.
+        linux: >-
+          The archive unpacks into one folder: start FS-UAE Launcher with <code>Launcher</code>, or
+          FS-UAE 5 with <code>FS-UAE</code>.
+      repositories:
+        - name: FS-UAE Suite
+          url: https://github.com/FrodeSolheim/fs-uae-suite
+      platforms:
+        - name: Windows
+          os: windows
+          files:
+            - label: Installer
+              url: https://github.com/FrodeSolheim/fs-uae-suite/releases/download/dev/FS-UAE-Suite_dev_Windows_x86-64.exe
+            - label: ZIP
+              url: https://github.com/FrodeSolheim/fs-uae-suite/releases/download/dev/FS-UAE-Suite_dev_Windows_x86-64.zip
+        - name: Linux x86-64
+          os: linux
+          files:
+            - label: Archive
+              url: https://github.com/FrodeSolheim/fs-uae-suite/releases/download/dev/FS-UAE-Suite_dev_Linux_x86-64.tar.xz
+        - name: Linux ARM64
+          os: linux
+          files:
+            - label: Archive
+              url: https://github.com/FrodeSolheim/fs-uae-suite/releases/download/dev/FS-UAE-Suite_dev_Linux_ARM64.tar.xz
+    - id: fs-uae-5
+      name: FS-UAE 5
+      text: The next major version, with its new interface.
+      start:
+        windows: Unpack the ZIP file and start <code>FS-UAE.exe</code>.
+        macos: Open the disk image and drag FS-UAE to Applications.
+        linux: Unpack the archive and start <code>FS-UAE</code>.
+      repositories:
+        - name: FS-UAE 5
+          url: https://github.com/FrodeSolheim/fs-uae
+      platforms:
+        - name: Windows
+          os: windows
+          files:
+            - label: x86-64
+              url: https://github.com/FrodeSolheim/fs-uae/releases/download/dev/FS-UAE_dev_x86_64-w64-mingw32.zip
+        - name: macOS
+          os: macos
+          files:
+            - label: Apple silicon
+              url: https://github.com/FrodeSolheim/fs-uae/releases/download/dev/FS-UAE_dev_arm64-apple-darwin.dmg
+            - label: Intel
+              url: https://github.com/FrodeSolheim/fs-uae/releases/download/dev/FS-UAE_dev_x86_64-apple-darwin.dmg
+        - name: Linux
+          os: linux
+          files:
+            - label: x86-64
+              url: https://github.com/FrodeSolheim/fs-uae/releases/download/dev/FS-UAE_dev_x86_64-linux-gnu.tar.xz
+            - label: ARM64
+              url: https://github.com/FrodeSolheim/fs-uae/releases/download/dev/FS-UAE_dev_aarch64-linux-gnu.tar.xz
+    # Two programs, used together: each platform has a file of each.
+    - id: fs-uae-3
+      name: FS-UAE 3 and FS-UAE Launcher
+      text: The next FS-UAE 3 release, 3.3, and the launcher that starts it. Download both.
+      start:
+        windows: Unpack both ZIP files into the same folder, and start <code>Launcher.exe</code>.
+        macos: Open both disk images and drag both apps to Applications.
+        linux: Unpack both archives into the same folder, and start <code>Launcher</code>.
+      repositories:
+        - name: FS-UAE 3
+          url: https://github.com/FrodeSolheim/fs-uae-3
+        - name: FS-UAE Launcher
+          url: https://github.com/FrodeSolheim/fs-uae-launcher
+      platforms:
+        - name: Windows
+          os: windows
+          files:
+            - label: FS-UAE Launcher
+              url: https://github.com/FrodeSolheim/fs-uae-launcher/releases/download/dev/FS-UAE-Launcher_dev_Windows_x86-64.zip
+            - label: FS-UAE 3
+              url: https://github.com/FrodeSolheim/fs-uae-3/releases/download/dev/FS-UAE_dev_Windows_x86-64.zip
+        - name: macOS (Apple silicon)
+          os: macos
+          files:
+            - label: FS-UAE Launcher
+              url: https://github.com/FrodeSolheim/fs-uae-launcher/releases/download/dev/FS-UAE-Launcher_dev_macOS_ARM64.dmg
+            - label: FS-UAE 3
+              url: https://github.com/FrodeSolheim/fs-uae-3/releases/download/dev/FS-UAE_dev_macOS_ARM64.dmg
+        - name: macOS (Intel)
+          os: macos
+          files:
+            - label: FS-UAE Launcher
+              url: https://github.com/FrodeSolheim/fs-uae-launcher/releases/download/dev/FS-UAE-Launcher_dev_macOS_x86-64.dmg
+            - label: FS-UAE 3
+              url: https://github.com/FrodeSolheim/fs-uae-3/releases/download/dev/FS-UAE_dev_macOS_x86-64.dmg
+        - name: Linux x86-64
+          os: linux
+          files:
+            - label: FS-UAE Launcher
+              url: https://github.com/FrodeSolheim/fs-uae-launcher/releases/download/dev/FS-UAE-Launcher_dev_Linux_x86-64.tar.xz
+            - label: FS-UAE 3
+              url: https://github.com/FrodeSolheim/fs-uae-3/releases/download/dev/FS-UAE_dev_Linux_x86-64.tar.xz
+        - name: Linux ARM64
+          os: linux
+          files:
+            - label: FS-UAE Launcher
+              url: https://github.com/FrodeSolheim/fs-uae-launcher/releases/download/dev/FS-UAE-Launcher_dev_Linux_ARM64.tar.xz
+            - label: FS-UAE 3
+              url: https://github.com/FrodeSolheim/fs-uae-3/releases/download/dev/FS-UAE_dev_Linux_ARM64.tar.xz

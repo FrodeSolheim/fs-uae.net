@@ -1,14 +1,12 @@
 {%- comment -%}
   A distribution's download page (download/ubuntu.html, debian.html, fedora.html and
   opensuse.html), for page.distro, its entry in _data/packages.yml: add the package repository on
-  the openSUSE Build Service for the chosen version (step 1, assets/download.js), install the
-  packages, start, and stay up to date. The commands are as OBS's own download page makes them for
-  the distribution's package manager (apt, dnf or zypper), with sudo.
+  the openSUSE Build Service for the chosen version (step 1, assets/download.js, with the commands
+  from _includes/download/repository.html), install the packages, start, and stay up to date.
 {%- endcomment -%}
 {%- assign obs = site.data.packages.obs -%}
 {%- assign distro = site.data.packages[page.distro] -%}
 {%- assign package_names = site.data.packages.packages | map: "name" | join: " " -%}
-{%- assign repo_file = obs.project | append: ".repo" -%}
 <div class="download-platform" data-download>
   <div class="download-platform__steps">
     {%- capture step_body %}
@@ -16,23 +14,7 @@
     {%- for option in distro.versions.options %}
     <div class="download-variant" data-variant="{{ option.value }}">
       <h3 class="download-variant__heading">{{ option.name }}</h3>
-      {%- capture commands -%}
-      {%- case distro.manager -%}
-      {%- when "apt" -%}
-echo 'deb {{ obs.repositories_url }}{{ option.repository }}/ /' | sudo tee /etc/apt/sources.list.d/{{ obs.project }}.list
-curl -fsSL {{ obs.keys_url }}{{ option.repository }}/Release.key | gpg --dearmor | sudo tee /etc/apt/trusted.gpg.d/{{ obs.project | replace: ":", "_" }}.gpg > /dev/null
-      {%- when "dnf" -%}
-      {%- if option.dnf4 -%}
-sudo dnf config-manager --add-repo {{ obs.keys_url }}{{ option.repository }}/{{ repo_file }}
-      {%- else -%}
-sudo dnf config-manager addrepo --from-repofile={{ obs.keys_url }}{{ option.repository }}/{{ repo_file }}
-      {%- endif -%}
-      {%- when "zypper" -%}
-sudo zypper addrepo {{ obs.keys_url }}{{ option.repository }}/{{ repo_file }}
-sudo zypper refresh
-      {%- endcase -%}
-      {%- endcapture %}
-      {% include download/code.html code=commands %}
+      {% include download/repository.html obs=obs repository=option.repository manager=distro.manager dnf4=option.dnf4 %}
     </div>
     {%- endfor %}
     {%- if distro.key_note %}

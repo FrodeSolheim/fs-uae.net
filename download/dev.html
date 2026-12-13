@@ -1,0 +1,197 @@
+---
+layout: download
+title: Development builds
+permalink: /download/dev/
+body_class: download-page
+intro: The newest FS-UAE 5, FS-UAE 3 and FS-UAE Launcher, built from every change.
+# The visitor's system, which the files, the instructions and the Linux packages follow: the
+# values are the platforms' os in _data/releases.yml (dev), and detect picks the visitor's.
+choices:
+  label: Your system
+  detect: os
+  options:
+    - value: windows
+      name: Windows
+      text: 64-bit Windows
+      detect: windows
+    - value: macos
+      name: macOS
+      text: Apple silicon and Intel Macs
+      detect: macos
+    - value: linux
+      name: Linux
+      text: Archives and packages
+      detect: linux
+# The Linux packages' distribution (_data/packages.yml, dev.distros); each distribution's version
+# is a choice of its own, from its entry there.
+distro_choices:
+  label: Distribution
+  options:
+    - value: ubuntu
+      name: Ubuntu
+    - value: debian
+      name: Debian
+    - value: fedora
+      name: Fedora
+    - value: opensuse
+      name: openSUSE
+---
+{%- comment -%}
+  The development builds: each program's files from its GitHub dev release, and the Linux packages
+  from the openSUSE Build Service's home:FrodeSolheim:dev (_data/releases.yml and
+  _data/packages.yml, dev). No versions: the builds change with every push, and the links don't.
+  The choice at the top shows only the visitor's system's files, instructions and packages
+  (assets/download.js); without JavaScript, the page shows every system's.
+{%- endcomment -%}
+{%- assign dev = site.data.releases.dev -%}
+{%- assign dev_obs = site.data.packages.dev -%}
+{%- assign dev_package_names = dev_obs.packages | map: "name" | join: " " -%}
+<div class="download-platform" data-download>
+  <div class="download-platform__steps">
+    <section class="download-step download-dev" aria-labelledby="dev-system">
+      <div class="download-step__body">
+        <h2 id="dev-system">Your system</h2>
+        {% include download/choices.html %}
+        <p data-variant="linux">
+          Packages for Ubuntu, Debian, Fedora and openSUSE are <a href="#linux">further down</a>.
+        </p>
+      </div>
+    </section>
+
+    {%- for product in dev.products %}
+    {%- if product.hidden %}{% continue %}{% endif %}
+    <section class="download-step download-dev" aria-labelledby="dev-{{ product.id }}">
+      <div class="download-step__body">
+        <h2 id="dev-{{ product.id }}">{{ product.name }}</h2>
+        <p>{{ product.text }}</p>
+        <table class="download-dev-files">
+          <caption class="visually-hidden">{{ product.name }}’s files</caption>
+          <tbody>
+            {%- for platform in product.platforms %}
+            <tr data-variant="{{ platform.os }}">
+              <th scope="row">{{ platform.name }}</th>
+              <td>
+                <div class="download-buttons">
+                  {%- for file in platform.files %}
+                  <a class="download-button download-button--small" href="{{ file.url }}" title="{{ file.url | split: "/" | last }}">
+                    {%- include icon.html name="download" -%}
+                    {{ file.label | default: "Download" }}
+                  </a>
+                  {%- endfor %}
+                </div>
+              </td>
+            </tr>
+            {%- endfor %}
+          </tbody>
+        </table>
+        {%- for option in page.choices.options %}
+        {%- assign os_platforms = product.platforms | where: "os", option.value %}
+        <p data-variant="{{ option.value }}">
+          <span class="download-variant-label">{{ option.name }}: </span>
+          {%- if os_platforms.size > 0 %}{{ product.start[option.value] }}{% else %}Not available for {{ option.name }}.{% endif %}
+        </p>
+        {%- endfor %}
+        <ul class="download-dev-links">
+          {%- for repository in product.repositories %}
+          {%- if product.repositories.size > 1 %}{% assign prefix = repository.name | append: ": " %}{% else %}{% assign prefix = "" %}{% endif %}
+          <li><a href="{{ repository.url }}/commits/main">{{ prefix }}Changes →</a></li>
+          <li><a href="{{ repository.url }}/releases/tag/dev">{{ prefix }}Version, all files and checksums →</a></li>
+          {%- endfor %}
+        </ul>
+      </div>
+    </section>
+    {%- endfor %}
+
+    <section class="download-step download-dev" id="linux" aria-labelledby="dev-linux" data-variant="linux">
+      <div class="download-step__body">
+        <h2 id="dev-linux">Linux packages</h2>
+        <p>
+          The same programs as packages for Ubuntu, Debian, Fedora and openSUSE, from the FS-UAE
+          development repository. Add it once, and new development builds arrive with your system
+          updates.
+        </p>
+        {% include download/choices.html choices=page.distro_choices %}
+        {%- for distro_key in dev_obs.distros %}
+        {%- assign distro = site.data.packages[distro_key] %}
+        <div class="download-variant" data-variant="{{ distro_key }}">
+          <h3 class="download-variant__heading">{{ distro.name }}</h3>
+          {% include download/choices.html choices=distro.versions %}
+          {%- for option in distro.versions.options %}
+          <div class="download-variant" data-variant="{{ option.value }}">
+            <h4 class="download-variant__heading">{{ distro.name }} {{ option.name }}</h4>
+            {% include download/repository.html obs=dev_obs repository=option.repository manager=distro.manager dnf4=option.dnf4 %}
+          </div>
+          {%- endfor %}
+          {%- if distro.key_note %}
+          <p>{{ distro.key_note }}</p>
+          {%- endif %}
+          <p>Then install the packages:</p>
+          {%- capture commands -%}
+          {%- case distro.manager -%}
+          {%- when "apt" -%}
+sudo apt update
+sudo apt install {{ dev_package_names }}
+          {%- else -%}
+sudo {{ distro.manager }} install {{ dev_package_names }}
+          {%- endcase -%}
+          {%- endcapture %}
+          {% include download/code.html code=commands %}
+        </div>
+        {%- endfor %}
+        <table class="download-packages">
+          <caption class="visually-hidden">The packages</caption>
+          <tbody>
+            {%- for package in dev_obs.packages %}
+            <tr>
+              <th scope="row">{{ package.name }}</th>
+              <td>{{ package.text }}</td>
+            </tr>
+            {%- endfor %}
+          </tbody>
+        </table>
+        <p>
+          You can keep the release repository too. Development builds are numbered between the
+          releases, so a release replaces the development build before it, and the next development
+          build replaces the release. To go back to releases only, remove the development repository:
+          the next release then replaces what you have.
+        </p>
+      </div>
+    </section>
+  </div>
+
+  <div class="download-platform__side">
+    <p class="download-warning">
+      {%- include icon.html name="warning" -%}
+      <span>
+        Development builds are made from the newest code, without testing. They can have new bugs,
+        or not start at all. FS-UAE 3 and FS-UAE Launcher use the same files and settings as the
+        release (<code>Documents/FS-UAE</code>): back them up first.
+      </span>
+    </p>
+    <section class="download-card download-card--side" aria-labelledby="about-dev">
+      <h2 id="about-dev">About development builds</h2>
+      <p>
+        Every change to a program makes a new build, which replaces the one before. The links on
+        this page always give you the newest.
+      </p>
+      <p>
+        Use them to try a fix or a new feature before it is released, and to help find bugs. For
+        everyday use, the <a href="/download/">latest release</a> is the better choice.
+      </p>
+      <p class="download-muted">
+        Each program’s version, with the date and time it was built, is on its GitHub release page
+        (“Version, all files and checksums”).
+      </p>
+    </section>
+    <section class="download-card download-card--side" aria-labelledby="dev-feedback">
+      <h2 id="dev-feedback">Found a problem?</h2>
+      <p>
+        Tell us what you did and what happened, with the version and your log file. Problems found
+        in development builds are the easiest to fix before a release.
+      </p>
+      <p class="download-more"><a href="/support/">Support →</a></p>
+    </section>
+    {%- include download/back.html text="Releases" %}
+  </div>
+</div>
+<script src="{{ "/assets/download.js" | relative_url }}" defer></script>

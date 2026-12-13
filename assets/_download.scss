@@ -505,6 +505,89 @@ $download-mono: "JetBrains Mono", ui-monospace, monospace;
   }
 }
 
+// The development builds (download/dev.html): a card for each program, its files a row for each
+// platform.
+.download-dev-files {
+  width: 100%;
+  margin: 0;
+  border: 0;
+  border-collapse: collapse;
+
+  th,
+  td {
+    padding: 8px 0;
+    border: 0;
+    background: none;
+    text-align: left;
+    vertical-align: middle;
+  }
+
+  // A line between the rows that show (the script hides the other systems').
+  tr:not([hidden]) ~ tr:not([hidden]) > * {
+    border-top: 1px solid #e2e2e2;
+  }
+
+  th {
+    width: 190px;
+    padding-right: 16px;
+    color: #262626;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .download-buttons {
+    gap: 8px;
+  }
+}
+
+// The warning at the top of the side column.
+.download-platform__side .download-warning {
+  padding: 16px 18px;
+}
+
+:is(.download-platform, .download-main) a.download-button--small,
+:is(.download-platform, .download-main) a.download-button--small:visited {
+  height: 36px;
+  padding: 0 14px;
+  font-size: 14px;
+}
+
+.download-dev-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+  padding: 0;
+  list-style: none;
+
+  li {
+    margin: 0;
+  }
+
+  a {
+    font-weight: 700;
+  }
+}
+
+// On phones, each platform's name above its buttons.
+@media (max-width: 599px) {
+  .download-dev-files {
+    th,
+    td {
+      display: block;
+      width: auto;
+    }
+
+    td {
+      padding-top: 0;
+    }
+
+    tr > td,
+    tr:not([hidden]) ~ tr:not([hidden]) > td {
+      border-top: 0;
+    }
+  }
+}
+
 // The side column -------------------------------------------------------------------------------
 
 .download-card--side,
